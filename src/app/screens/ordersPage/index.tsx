@@ -1,9 +1,9 @@
 import { Container } from "@mui/material";
 
-export default function ProductPage(){
+export default function OrdersPage(){
     return (
         <Container>
-        <h1>This is Product page</h1>
+        <h1>This is Orders page</h1>
         </Container>
     )
 }
