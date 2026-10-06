@@ -1,5 +1,9 @@
-export default function HomePage(){
+import { Container } from "@mui/material";
+
+export default function ProductPage(){
     return (
-        <><h1>This is Productpage</h1></>
+        <Container>
+        <h1>This is Product page</h1>
+        </Container>
     )
 }
