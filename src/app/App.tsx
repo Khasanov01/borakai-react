@@ -1,6 +1,6 @@
 import '../css/app.css'
 
-import HomePage from './screens/HomePage'
+import HomePage from './screens/homePage'
 
 
 
