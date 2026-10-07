@@ -1,39 +1,22 @@
-import { Link, Route, Switch } from 'react-router-dom'
+import { Route, Switch, useLocation } from 'react-router-dom'
 import '../css/app.css'
 import HomePage from './screens/homePage'
 import ProductPage from './screens/productsPage'
 import UserPage from './screens/userPage'
 import OrdersPage from './screens/ordersPage'
 import HelpPage from './screens/helpPage'
-
+import HomeNavbar from './components/headers/HomeNavbar'
+import Footer from './components/footer'
+import OtherNavbar from './components/headers/OtherNavbar'
 
 
 
 function App() {
-  
+  const location= useLocation();
+  console.log("Location", location)
   return (
-    <>
-           <div>
-        <nav>
-          <ul>
-            <li>
-              <Link to="/">Home</Link>
-            </li>
-            <li>
-              <Link to="/products">Products</Link>
-            </li>
-            <li>
-              <Link to="/orders">Orders</Link>
-            </li>
-            <li>
-              <Link to="/member-page">MyPage</Link>
-            </li>
-            <li>
-              <Link to="/help">Help</Link>
-            </li>
-          </ul>
-        </nav>
-
+     <>
+      {location.pathname === "/" ? <HomeNavbar />: <OtherNavbar />}
         
         <Switch>
           <Route path="/products">
@@ -52,9 +35,8 @@ function App() {
             <HomePage />
           </Route>
         </Switch>
-      </div>
-     
-    </>
+        <Footer />
+     </>
   )
 }
 

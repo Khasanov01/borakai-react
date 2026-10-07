@@ -1,4 +1,4 @@
 export default function Footer(){
     return (
-    <>FOOTER</> )
+    <div>FOOTER</div> )
 }
