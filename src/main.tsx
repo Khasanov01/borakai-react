@@ -8,7 +8,8 @@ import CssBaseline from '@mui/material/CssBaseline';
 import {BrowserRouter as Router} from "react-router-dom";
 
 // Global Integration: MUI, Router
-createRoot(document.getElementById('root')!).render(
+const root=document.getElementById('root');
+createRoot(root!).render(
   <StrictMode>
     <ThemeProvider theme={theme}>
       <CssBaseline />
