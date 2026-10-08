@@ -1,57 +1,60 @@
 import { Box, Button, Container, Stack } from "@mui/material";
 import { NavLink } from "react-router-dom";
+import Basket from "./Basket";
 
 export default function HomeNavbar() {
-  const authMember=null;
+  const authMember = null;
   console.log("authMember", authMember);
   return (
     <div className="home-navbar">
       <Container className={"navbar-container"}>
-        <Stack className={"menu"} >
-          <Stack className={"links"} >
+        <Stack className={"menu"}>
+          <Stack className={"links"}>
             <Box className={"hover-line"}>
-                <NavLink className={"nav-text"} to={"/"} activeClassName="underline">Home</NavLink>
+              <NavLink className={"nav-text"} to={"/"} activeClassName="underline">
+                Home
+              </NavLink>
             </Box>
             <Box className={"hover-line"}>
-                <NavLink className={"nav-text"} to={"/products"}>
+              <NavLink className={"nav-text"} to={"/products"}>
                 Products
-                </NavLink>
+              </NavLink>
             </Box>
 
             {authMember ? (
               <Box className={"hover-line"}>
                 <NavLink className={"nav-text"} to={"/orders"}>
-                Orders
+                  Orders
                 </NavLink>
-            </Box>
+              </Box>
             ) : null}
 
             {authMember ? (
               <Box className={"hover-line"}>
                 <NavLink className={"nav-text"} to={"/member-page"}>
-                My Page
+                  My Page
                 </NavLink>
-            </Box>
+              </Box>
             ) : null}
 
             <Box className={"hover-line"}>
-                <NavLink className={"nav-text"} to={"/help"}>
+              <NavLink className={"nav-text"} to={"/help"}>
                 Help
-                </NavLink>
+              </NavLink>
             </Box>
 
-            {/* BASKET */}
+            <Basket></Basket>
+
+
             {!authMember ? (
               <Box>
                 <Button className={"login-button"} variant="contained">
-                    Login
+                  Login
                 </Button>
-            </Box>
-            ): (
-              <img className={"user-avatar"} src={"/icons/default-user.svg"}/>
+              </Box>
+            ) : (
+              <img className={"user-avatar"} src={"/icons/default-user.svg"} />
             )}
-
-            
           </Stack>
         </Stack>
         <Stack className={"header-detail"}>
@@ -59,10 +62,11 @@ export default function HomeNavbar() {
           <Box className="wel-txt">The Choice, not just a choice</Box>
           <Box className="service-txt">24 hours service</Box>
           <Box className="signup">
-            {!authMember ? <Button className="signup-button" variant="contained">
-              SIGN UP
-            </Button> : null}
-            
+            {!authMember ? (
+              <Button className="signup-button" variant="contained">
+                SIGN UP
+              </Button>
+            ) : null}
           </Box>
         </Stack>
       </Container>
