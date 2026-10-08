@@ -2,6 +2,8 @@ import { Box, Button, Container, Stack } from "@mui/material";
 import { NavLink } from "react-router-dom";
 
 export default function HomeNavbar() {
+  const authMember=null;
+  console.log("authMember", authMember);
   return (
     <div className="home-navbar">
       <Container className={"navbar-container"}>
@@ -11,19 +13,58 @@ export default function HomeNavbar() {
                 <NavLink className={"nav-text"} to={"/"} activeClassName="underline">Home</NavLink>
             </Box>
             <Box className={"hover-line"}>
-                <NavLink className={"nav-text"} to={"/products"}>Products</NavLink>
+                <NavLink className={"nav-text"} to={"/products"}>
+                Products
+                </NavLink>
             </Box>
+
+            {authMember ? (
+              <Box className={"hover-line"}>
+                <NavLink className={"nav-text"} to={"/orders"}>
+                Orders
+                </NavLink>
+            </Box>
+            ) : null}
+
+            {authMember ? (
+              <Box className={"hover-line"}>
+                <NavLink className={"nav-text"} to={"/member-page"}>
+                My Page
+                </NavLink>
+            </Box>
+            ) : null}
+
             <Box className={"hover-line"}>
-                <NavLink className={"nav-text"} to={"/help"}>Help</NavLink>
+                <NavLink className={"nav-text"} to={"/help"}>
+                Help
+                </NavLink>
             </Box>
-            <Box>
+
+            {/* BASKET */}
+            {!authMember ? (
+              <Box>
                 <Button className={"login-button"} variant="contained">
                     Login
                 </Button>
             </Box>
+            ): (
+              <img className={"user-avatar"} src={"/icons/default-user.svg"}/>
+            )}
+
+            
           </Stack>
         </Stack>
-        <Stack>2</Stack>
+        <Stack className={"header-detail"}>
+          <Box className="head-main-txt">World's Most Delicious Cousine</Box>
+          <Box className="wel-txt">The Choice, not just a choice</Box>
+          <Box className="service-txt">24 hours service</Box>
+          <Box className="signup">
+            {!authMember ? <Button className="signup-button" variant="contained">
+              SIGN UP
+            </Button> : null}
+            
+          </Box>
+        </Stack>
       </Container>
     </div>
   );
