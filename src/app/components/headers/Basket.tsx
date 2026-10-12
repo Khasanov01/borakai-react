@@ -3,9 +3,11 @@ import { Box, Button, Stack } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import Badge from "@mui/material/Badge";
 import Menu from "@mui/material/Menu";
-import CancelIcon from "@mui/icons-material/Cancel";
-import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
-import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import {
+  Cancel as CancelIcon,
+  DeleteForever as DeleteForeverIcon,
+  ShoppingCart as ShoppingCartIcon,
+} from "@mui/icons-material";
 
 const products = [
   { name: "Lavash", imagePath: "/img/lavash.webp" },

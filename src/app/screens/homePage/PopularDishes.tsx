@@ -22,7 +22,7 @@ export default function PopularDishes() {
           <Box className="category-title">Popular Dishes</Box>
           <Stack className="cards-frame">
             <CssVarsProvider>
-              {popularDishes.map((product: any) => {
+              {popularDishes.length !== 0 ?(popularDishes.map((product: any) => {
                 return (
                   <Card key={product.id} className={"card"}>
                     <CardCover>
@@ -76,7 +76,10 @@ export default function PopularDishes() {
                     </CardOverflow>
                   </Card>
                 );
-              })}
+              })
+              ):(
+                <Box className="no-data">Popular Products are not available</Box>
+              )}
             </CssVarsProvider>
           </Stack>
         </Stack>
