@@ -1,10 +1,12 @@
 import { Route, Switch, useRouteMatch } from 'react-router-dom'
 import ChosenProduct from './ChosenProduct';
 import Products from './Products';
+import '../../../css/products.css';
+
 export default function ProductsPage(){
     const {path}=useRouteMatch();
     return (
-        <div className="product-page">
+        <div className="products-page">
           <Switch>
             <Route path={`${path}/:productId`}>
               <ChosenProduct />

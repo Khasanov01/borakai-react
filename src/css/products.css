@@ -1,0 +1,443 @@
+.products-page {
+  position: relative;
+  width: 100%;
+  height: auto;
+  background: #f8f8ff;
+}
+
+/** Products **/
+
+.products-page .products {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.products-page .products .avatar-big-box {
+  position: relative;
+  margin-top: 45px;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.products-page .products .top-text {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.products-page .products .top-text p {
+  color: #333333;
+  font-family: "Roboto Serif", serif;
+  font-size: 36px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: -0.54px;
+}
+
+.products-page .products .single-search-big-box {
+  position: relative;
+  width: auto;
+  height: 48px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.products-page .products .single-search-form {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.products-page .products .single-search-input {
+  width: 260px;
+  height: 40px;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  background: #ffffff;
+  padding: 0 18px;
+  outline: none;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  color: #333333;
+}
+
+.products-page .products .single-button-search {
+  margin-left: 10px;
+  height: 40px;
+  border-radius: 20px;
+  background: #4a709c;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0 18px;
+}
+
+.products-page .products .single-button-search:hover {
+  background: #395c82;
+}
+
+.products-page .products .prev-btn,
+.products .next-btn {
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.products-page .products .restaurant-avatars-wrapper {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.products-page .products .restaurant-avatars-wrapper .restaurant-avatars {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.products-page .products .dishes-filter-section {
+  width: 100%;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+.products-page .products .dishes-filter-section .dishes-filter {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+.products-page .products .dishes-filter-section .order {
+  min-width: 80px;
+  height: 36px;
+  border-radius: 4px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.products-page .products .list-category-section {
+  width: 100%;
+  margin-top: 35px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.products-page .products .product-category {
+  position: relative;
+  width: 60px;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+}
+
+.products-page .product-category .category-main {
+  position: absolute;
+  top: 200px;
+  right: -170px;
+  width: 480px;
+  display: flex;
+  flex-direction: row;
+  justify-content: end;
+  transform: rotate(-90deg); /* Standard CSS property */
+  -moz-transform: rotate(-90deg); /* Firefox */
+  -ms-transform: rotate(-90deg); /* Edge */
+  -o-transform: rotate(-90deg); /* Opera */
+  -webkit-transform: rotate(-90deg);
+}
+
+.products-page .product-category .category-main button {
+  min-width: 80px;
+  height: 36px;
+  margin-left: 15px;
+  border-radius: 6px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.products-page .products .product-wrapper {
+  margin-left: 25px;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.products .product-wrapper .no-data {
+  width: 100%;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-transform: capitalize;
+  font-family: "Poppins", sans-serif;
+  font-size: 24px;
+  color: #1976d2;
+}
+
+.products-page .products .product-card {
+  position: relative;
+  width: calc(25% - 18px);
+  min-width: 250px;
+  height: 360px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  background: transparent;
+}
+
+.products-page .products .product-card .product-img {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  border-radius: 4px;
+  border-top-right-radius: 45px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.products-page .products .product-card .product-img:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 2;
+}
+
+.products-page .products .product-card:hover .product-img:before,
+.products-page .products .product-img:hover:before {
+  opacity: 1;
+}
+
+.products-page .products .product-sale {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  width: 80px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ff9200;
+  box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.products-page .products .product-img:hover .shop-btn {
+  opacity: 1;
+}
+
+.products-page .products .product-img:hover .view-btn {
+  opacity: 1;
+}
+
+.products-page .products .shop-btn {
+  position: absolute;
+  top: 223px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 40px;
+  width: 44px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: #8300a8;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.products-page .products .shop-btn:hover {
+  background: #6a0088;
+}
+
+.products-page .products .view-btn {
+  position: absolute;
+  top: 223px;
+  padding: 5px;
+  min-width: 40px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  cursor: pointer;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+}
+
+.products-page .products .product-desc {
+  width: 100%;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.products-page .products .product-title {
+  font-family: "Roboto Serif", serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #211f2b;
+}
+
+.products-page .products .product-price {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  color: #1976d2;
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.products-page .products .no-data {
+  width: 100%;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-transform: capitalize;
+  font-family: "Poppins", sans-serif;
+  font-size: 24px;
+  color: #1976d2;
+}
+
+.products-page .products .pagination-section {
+  width: 100%;
+  margin-top: 50px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.products-page .products .brands-logo {
+  margin-top: 60px;
+  width: 100%;
+  height: 630px;
+  display: flex;
+  background-color: #0d1518;
+}
+
+.products-page .products .family-brands {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.products-page .products .family-brands .category-title {
+  font-family: "Roboto Serif", serif;
+  font-size: 36px;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 45px;
+  text-align: center;
+}
+
+.products-page .products .family-brands .restaurant-avatars {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.products-page .products .family-brands .restaurant-avatar {
+  width: calc(25% - 15px);
+  height: 380px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.products-page .products .family-brands .restaurant-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.products-page .products .family-brands .restaurant-avatar:hover img {
+  transform: scale(1.05);
+}
+
+.products-page .products .address {
+  margin-bottom: 60px;
+  height: auto;
+  background: #f8f8ff;
+}
+
+.products-page .products .address .category-title {
+  font-family: "Roboto Serif", serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: #0d1518;
+  margin-top: 60px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.products-page .products .address iframe {
+  width: 100%;
+  height: 500px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+
+/*Chosen Product*/
