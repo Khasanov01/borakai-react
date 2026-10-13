@@ -1,0 +1,345 @@
+.order-page {
+  width: 100%;
+  height: auto;
+  background: #f8f8ff;
+  display: flex;
+}
+
+.order-page .order-container {
+  margin-top: 50px;
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: row;
+}
+
+.order-page .order-left {
+  width: 860px;
+  height: auto;
+}
+
+.order-page .order-right {
+  width: 360px;
+  height: auto;
+  margin-top: 86px;
+  margin-left: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.order-page .order-right .order-info-box {
+  width: 360px;
+  height: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f8f8ff;
+  box-shadow: 15px 14px 4px rgba(0, 0, 0, 0.25),
+    inset -1px 0px 16px 13px rgb(24 23 112 / 20%);
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
+
+.order-page .order-right .order-info-box .member-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.order-page .order-right .order-info-box .liner {
+  width: 100%;
+  border: 1px solid #a1a1a1;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+.order-page .order-nav-frame {
+  width: 100%;
+}
+
+.order-page .order-nav-frame .table_list {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.order-page .order-nav-frame .tab-status {
+  font-family: "Poppins", sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 21px;
+  color: #211f2b;
+  margin-right: 20px;
+}
+
+.order-page .order-nav-frame .tab-status.Mui-selected {
+  color: #1976d2;
+}
+
+.order-page .order-main-content {
+  width: 100%;
+  margin-top: 30px;
+}
+
+.order-page .order-main-content .MuiTabPanel-root {
+  padding: 0;
+}
+
+.order-page .order-main-box {
+  position: relative;
+  width: 100%;
+  height: auto;
+  margin-bottom: 30px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  background: #f8f8ff;
+  box-shadow: 15px 14px 4px rgba(0, 0, 0, 0.25),
+    inset -1px 0px 16px 13px rgb(24 23 112 / 20%);
+  border-radius: 16px;
+}
+
+.order-page .order-box-scroll {
+  width: 100%;
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.order-page .orders-name-price {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.order-page .orders-name-price .order-dish-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 20px;
+}
+
+.order-page .orders-name-price .title-dish {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: #211f2b;
+  flex: 1;
+}
+
+.order-page .orders-name-price .price-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #211f2b;
+}
+
+.order-page .orders-name-price .price-box img {
+  width: 14px;
+  height: 14px;
+}
+
+.order-page .total-price-box {
+  width: 100%;
+  margin-top: 25px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.order-page .total-price-box .box-total {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  color: #333333;
+}
+
+.order-page .total-price-box .box-total img {
+  width: 14px;
+  height: 14px;
+}
+
+.order-page .total-price-box .data-compl {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  color: #555555;
+  margin-left: auto;
+  margin-right: 20px;
+}
+
+.order-page .total-price-box .cancel-btn {
+  width: 105px;
+  height: 36px;
+  border-radius: 6px;
+  background: #0088cc;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #ffffff;
+  margin-left: auto;
+}
+
+.order-page .total-price-box .cancel-btn:hover {
+  background: #0077b3;
+}
+
+.order-page .total-price-box .pay-btn {
+  width: 115px;
+  height: 36px;
+  border-radius: 6px;
+  background: #20b26c;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #ffffff;
+  margin-left: 15px;
+}
+
+.order-page .total-price-box .pay-btn:hover {
+  background: #199458;
+}
+
+.order-page .total-price-box .verify-btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 6px;
+  background: #0088cc;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.order-page .total-price-box .verify-btn:hover {
+  background: #0077b3;
+}
+
+.order-page .order-right .order-info-box .order-user-img {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 4px solid #8e94f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-page .order-right .order-info-box .order-user-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.order-page .order-right .order-info-box .order-user-icon-box {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.order-page .order-right .order-info-box .order-user-prof-img {
+  width: 18px;
+  height: 18px;
+}
+
+.order-page .order-right .order-info-box .order-user-name {
+  font-family: "Poppins", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #211f2b;
+  margin-top: 15px;
+}
+
+.order-page .order-right .order-info-box .order-user-prof {
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #a1a1a1;
+  margin-top: 4px;
+}
+
+.order-page .order-right .order-info-box .order-user-address {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  color: #555555;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+}
+
+.order-page .order-right .card-input {
+  width: 100%;
+  height: 42px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  background: #f4f6f8;
+  padding: 0 14px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  color: #333333;
+  outline: none;
+}
+
+.order-page .order-right .card-half-input {
+  width: 48%;
+  height: 42px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  background: #f4f6f8;
+  padding: 0 14px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  color: #333333;
+  outline: none;
+}
+
+.order-page .order-right .card-icon-box {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  padding: 0 10px;
+}
+
+.order-page .order-right .card-icon-box img {
+  height: 22px;
+  object-fit: contain;
+}
+
+.order-page .no-data {
+  width: 100%;
+  height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.order-page .no-data img {
+  width: 320px;
+  height: auto;
+}
