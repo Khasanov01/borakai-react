@@ -10,33 +10,43 @@ import OtherNavbar from './components/headers/OtherNavbar'
 import '../css/app.css'
 import '../css/navbar.css'
 import '../css/footer.css'
+import { useEffect, useState } from 'react'
 
 function App() {
-  const location= useLocation();
-  console.log("Location", location)
+  const location = useLocation();
+
+  const [group, setGroup]=useState<string>("");
+  const [success, setSuccess]=useState<number>(1);
+
+  useEffect(()=>{
+    console.log("backend data fetch> (MIT-1000)");
+    setGroup("MIT");
+    setSuccess(1000);
+  }, [])
+
   return (
-     <>
-      {location.pathname === "/" ? <HomeNavbar />: <OtherNavbar />}
-        
-        <Switch>
-          <Route path="/products">
-            <ProductPage />
-          </Route>
-          <Route path="/orders">
-            <OrdersPage />
-          </Route>
-          <Route path="/member-page">
-            <UserPage />
-          </Route>
-          <Route path="/help">
-            <HelpPage />
-          </Route>
-          <Route path="/">
-            <HomePage />
-          </Route>
-        </Switch>
-        <Footer />
-     </>
+    <>
+      {location.pathname === "/" ? <HomeNavbar /> : <OtherNavbar />}
+      <h1>{group}-{success}</h1>
+      <Switch>
+        <Route path="/products">
+          <ProductPage />
+        </Route>
+        <Route path="/orders">
+          <OrdersPage />
+        </Route>
+        <Route path="/member-page">
+          <UserPage />
+        </Route>
+        <Route path="/help">
+          <HelpPage />
+        </Route>
+        <Route path="/">
+          <HomePage group={group} success={success}/>
+        </Route>
+      </Switch>
+      <Footer />
+    </>
   )
 }
 
