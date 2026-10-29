@@ -1,13 +1,8 @@
 import { Box, Container, Stack } from "@mui/material";
 import Divider from "../../components/divider";
 
-interface StatisticsType{
-  group: string;
-  success: number;
-}
 
-export default function Statistics(props: StatisticsType){
-    const {group, success}=props;
+export default function Statistics(){
     
     return <div className="static-frame">
         <Container> 
@@ -27,8 +22,8 @@ export default function Statistics(props: StatisticsType){
             <Divider height="64" width="2" bg="#FFFFFF"/>
 
             <Stack className="static-box">
-              <Box className="static-num">{success}</Box>
-              <Box className="static-text">{group}</Box>
+              <Box className="static-num">50+</Box>
+              <Box className="static-text">Menu</Box>
             </Stack>
 
             <Divider height="64" width="2" bg="#FFFFFF"/>

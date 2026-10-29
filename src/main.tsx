@@ -6,18 +6,22 @@ import { ThemeProvider } from '@mui/material/styles';
 import theme from "./app/MaterialTheme";
 import CssBaseline from '@mui/material/CssBaseline';
 import {BrowserRouter as Router} from "react-router-dom";
+import { Provider } from 'react-redux';
+import { store } from './app/store.ts';
 
-// Global Integration: MUI, Router
+// Global Integration: MUI, Router, Redux
 const root=document.getElementById('root');
 createRoot(root!).render(
   <StrictMode>
-    <ThemeProvider theme={theme}>
+    <Provider store={store}>
+
+      <ThemeProvider theme={theme}>
       <CssBaseline />
       <Router>
         <App />
       </Router>
-      
     </ThemeProvider>
-    
+
+    </Provider>
   </StrictMode>,
 );

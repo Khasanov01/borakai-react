@@ -6,16 +6,12 @@ import PopularDishes from "./PopularDishes";
 import Statistics from "./Statistics";
 import "../../../css/home.css"
 
-interface HomePageType{
-  group: string;
-  success: number;
-}
 
-export default function HomePage(props:HomePageType){
-  const {group, success}=props;
+export default function HomePage(){
+  
   return (
         <div className="homepage">
-          <Statistics group={group} success={success}/>
+          <Statistics />
           <PopularDishes />
           <NewDishes />
           <Advertisement />
