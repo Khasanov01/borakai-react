@@ -1,10 +1,16 @@
 import { Box, Button, Container, Stack } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
+import { useState } from "react";
 
 export default function HomeNavbar() {
   const authMember = null;
-  console.log("authMember", authMember);
+  const[count, setCount]=useState<number>(1);
+
+  const buttonHandler =()=>{
+    setCount(count+1);
+  };
+
   return (
     <div className="home-navbar">
       <Container className={"navbar-container"}>
@@ -60,10 +66,12 @@ export default function HomeNavbar() {
         <Stack className={"header-detail"}>
           <Box className="head-main-txt">World's Most Delicious Cousine</Box>
           <Box className="wel-txt">The Choice, not just a choice</Box>
-          <Box className="service-txt">24 hours service</Box>
+          <Box className="service-txt">{count} hours service</Box>
           <Box className="signup">
             {!authMember ? (
-              <Button className="signup-button" variant="contained">
+              <Button className="signup-button" 
+               variant="contained"
+               onClick={buttonHandler}>
                 SIGN UP
               </Button>
             ) : null}
