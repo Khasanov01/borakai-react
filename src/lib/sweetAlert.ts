@@ -1,6 +1,6 @@
 /** Sweet Alert **/
 import Swal from "sweetalert2";
-import { DETAIL } from "./config";
+import { DETAIL } from "./types/config";
 
 export const sweetErrorHandling = async (err: any) => {
   const detail = err?.response?.data?.detail ?? err;
