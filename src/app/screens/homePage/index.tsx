@@ -11,7 +11,8 @@ import { ProductCollection } from "../../../lib/enums/product.enum";
 
 export default function HomePage(){
   useEffect(()=>{
-    console.log("componentdidmount: baackend data fetch")
+    console.log("backend data fetch")
+    
     const product = new ProductService()
     product.getProducts({
       page: 1,
