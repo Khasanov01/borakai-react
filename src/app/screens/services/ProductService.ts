@@ -1,12 +1,13 @@
 import axios from "axios"
 import { Product, ProductInquiry } from "../../../lib/types/product";
+import { serverApi } from "../../../lib/config";
 
 
 class ProductService{
     private readonly domain: string;
 
     constructor(){
-        this.domain="http://localhost:8000"
+        this.domain=serverApi;
     }
 
     public async getProducts(input:ProductInquiry): Promise<Product[]>{

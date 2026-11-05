@@ -6,15 +6,22 @@ import CardContent from "@mui/joy/CardContent";
 import Typography from "@mui/joy/Typography";
 import CardOverflow from "@mui/joy/CardOverflow";
 import { Visibility as VisibilityIcon, DescriptionOutlined as DescriptionOutlinedIcon } from "@mui/icons-material";
+import { RetrievePopularDishes } from "./selector";
+import { createSelector } from "@reduxjs/toolkit";
+import { useSelector } from "react-redux";
+import { Product } from "../../../lib/types/product";
+import { serverApi } from "../../../lib/config";
 
-const popularDishes = [
-  { id: 1, product_name: "Lavash", imagePath: "img/lavash.webp" },
-  { id: 2, product_name: "Kebab", imagePath: "img/kebab.webp" },
-  { id: 3, product_name: "Lavash", imagePath: "img/lavash.webp" },
-  { id: 4, product_name: "Kebab", imagePath: "img/kebab.webp" },
-];
+/* REDUX SELECTOR */
+
+const popularDishesRetriever=createSelector(
+    RetrievePopularDishes,
+    (popularDishes)=>({ popularDishes })
+)
 
 export default function PopularDishes() {
+  const { popularDishes }=useSelector(popularDishesRetriever);
+
   return (
     <div className="popular-dishes-frame">
       <Container>
@@ -22,11 +29,13 @@ export default function PopularDishes() {
           <Box className="category-title">Popular Dishes</Box>
           <Stack className="cards-frame">
             <CssVarsProvider>
-              {popularDishes.length !== 0 ?(popularDishes.map((product: any) => {
+              {popularDishes.length !== 0 ?(popularDishes.map((product: Product) => {
+                const imagePath: string=`${serverApi}/${product.product_images[0]}`;
+                
                 return (
                   <Card key={product.id} className={"card"}>
                     <CardCover>
-                      <img src={product.imagePath} alt="" />
+                      <img src={imagePath} alt="" />
                     </CardCover>
                     <CardCover className={"card-cover"} />
                     <CardContent sx={{ justifyContent: "flex-end" }}>
@@ -50,7 +59,7 @@ export default function PopularDishes() {
                             display: "flex",
                           }}
                         >
-                          25
+                          {product.product_views}
                           <VisibilityIcon
                             sx={{ fontSize: 25, marginLeft: "5px" }}
                           />
@@ -70,8 +79,9 @@ export default function PopularDishes() {
                       <Typography
                         startDecorator={<DescriptionOutlinedIcon />}
                         textColor="neutral.300"
+                        noWrap
                       >
-                        This is Turkish Lavash
+                        {product?.product_desc?? "No description"}
                       </Typography>
                     </CardOverflow>
                   </Card>

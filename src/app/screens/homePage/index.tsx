@@ -8,10 +8,21 @@ import Statistics from "./Statistics";
 import "../../../css/home.css"
 import ProductService from "../services/ProductService"
 import { ProductCollection } from "../../../lib/enums/product.enum";
+import { Dispatch } from "@reduxjs/toolkit";
+import { Product } from "../../../lib/types/product";
+import { setPopularDishes } from "./slice";
+import { useDispatch } from "react-redux";
+
+/* REDUX SLICE */
+const actionDispatch=(dispatch: Dispatch)=>({
+  setPopularDishes: (data: Product[])=> 
+    dispatch(setPopularDishes(data)),
+})
 
 export default function HomePage(){
+  const {setPopularDishes}= actionDispatch(useDispatch());
+  
   useEffect(()=>{
-    console.log("backend data fetch")
     
     const product = new ProductService()
     product.getProducts({
@@ -19,11 +30,8 @@ export default function HomePage(){
       limit: 4,
       order: "product_views",
       product_collection: ProductCollection.DISH,
-    }).then(data=>{
-      console.log("data", data);
-    }).catch(err=>{
-      console.log("err", err);
-    })
+    }).then(data=>{setPopularDishes(data);})
+      .catch(err=>{console.log("err", err);})
 
   }, [])
 

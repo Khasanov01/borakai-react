@@ -19,6 +19,7 @@ export interface Product {
     product_volume: ProductVolume;
     product_images: string[];
     product_views: number;
+    product_desc?: string;
     created_at: Date;
     updated_at: Date;
 }
