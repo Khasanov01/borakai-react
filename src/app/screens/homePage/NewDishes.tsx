@@ -6,15 +6,21 @@ import CardOverflow from "@mui/joy/CardOverflow";
 import Typography from "@mui/joy/Typography";
 import { Visibility as VisibilityIcon } from "@mui/icons-material";
 import Divider from "../../components/divider";
+import { createSelector } from "@reduxjs/toolkit";
+import { RetrieveNewDishes } from "./selector";
+import { useSelector } from "react-redux";
+import { serverApi } from "../../../lib/config";
+import { Product } from "../../../lib/types/product";
 
-const newDishes = [
-  { id: 1, product_name: "Fish", imagePath: "img/food-city.webp" },
-  { id: 2, product_name: "Kebab", imagePath: "img/kebab-fresh.webp" },
-  { id: 3, product_name: "Fish", imagePath: "img/food-city.webp" },
-  { id: 4, product_name: "Kebab", imagePath: "img/kebab-fresh.webp" },
-];
+/* REDUX SELECTOR */
+
+const newDishesRetriever=createSelector(
+    RetrieveNewDishes,
+    (newDishes)=>({ newDishes })
+)
 
 export default function NewDishes() {
+  const { newDishes }=useSelector(newDishesRetriever);
   return (
     <div className={"new-products-frame"}>
       <Container>
@@ -23,7 +29,8 @@ export default function NewDishes() {
           <Stack className={"cards-frame"}>
             <CssVarsProvider>
               {newDishes.length !== 0 ? (
-                newDishes.map((product: any) => {
+                newDishes.map((product: Product) => {
+                  const imagePath: string=`${serverApi}/${product.product_images[0]}`;
                   return (
                     <Card
                       key={product.id}
@@ -33,7 +40,7 @@ export default function NewDishes() {
                       <CardOverflow>
                         <div className="product-sale">NORMAL</div>
                         <AspectRatio ratio="1">
-                          <img src={product.imagePath} alt="" />
+                          <img src={imagePath} alt="" />
                         </AspectRatio>
                       </CardOverflow>
 
@@ -44,10 +51,10 @@ export default function NewDishes() {
                               {product.product_name}
                             </Typography>
                             <Divider width="1" height="24" bg="#d9d9d9" />
-                            <Typography className={"price"}>$15</Typography>
+                            <Typography className={"price"}>${product.product_price}</Typography>
                             <Divider width="1" height="24" bg="#d9d9d9" />
                             <Typography className={"views"}>
-                              41
+                              {product.product_views}
                               <VisibilityIcon
                                 sx={{ fontSize: 20, marginLeft: "5px" }}
                               />
