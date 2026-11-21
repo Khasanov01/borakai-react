@@ -3,15 +3,21 @@ import { CssVarsProvider, Typography } from "@mui/joy";
 import Card from "@mui/joy/Card";
 import CardOverflow from "@mui/joy/CardOverflow";
 import AspectRatio from "@mui/joy/AspectRatio";
+import { createSelector } from "@reduxjs/toolkit";
+import { RetrieveTopUsers } from "./selector";
+import { useSelector } from "react-redux";
+import { serverApi } from "../../../lib/config";
 
-const topUsers = [
-  { id: 1, member_nick: "Martin", imagePath: "/img/martin.webp" },
-  { id: 2, member_nick: "Justin", imagePath: "/img/justin.webp" },
-  { id: 3, member_nick: "Annie", imagePath: "/img/rose.webp" },
-  { id: 4, member_nick: "John", imagePath: "/img/default-user.png" },
-];
+/* REDUX SELECTOR */
+
+const topUsersRetriever=createSelector(
+    RetrieveTopUsers,
+    (topUsers)=>({ topUsers })
+)
 
 export default function ActiveUsers() {
+  const { topUsers }=useSelector(topUsersRetriever);
+
   return (
     <div className={"active-users-frame"}>
       <Container>
@@ -21,11 +27,15 @@ export default function ActiveUsers() {
             <CssVarsProvider>
               {topUsers.length !== 0 ? (
                 topUsers.map((member: any) => {
+                  const imagePath: string= member?.member_image 
+                  ? `${serverApi}/${member.member_image}` 
+                  : "/img/default-user.png";
+
                   return (
                     <Card key={member.id} variant="outlined" className={"card"}>
                       <CardOverflow>
                         <AspectRatio ratio="1">
-                          <img src={member.imagePath} alt="" />
+                          <img src={imagePath} alt="" />
                         </AspectRatio>
                       </CardOverflow>
                       <CardOverflow>

@@ -10,8 +10,10 @@ import ProductService from "../services/ProductService"
 import { ProductCollection } from "../../../lib/enums/product.enum";
 import { Dispatch } from "@reduxjs/toolkit";
 import { Product } from "../../../lib/types/product";
-import { setPopularDishes, setNewDishes } from "./slice";
+import { setPopularDishes, setNewDishes, setTopUsers } from "./slice";
 import { useDispatch } from "react-redux";
+import MemberService from "../services/MemberService";
+import { Member } from "../../../lib/types/member";
 
 /* REDUX SLICE */
 const actionDispatch=(dispatch: Dispatch)=>({
@@ -19,10 +21,12 @@ const actionDispatch=(dispatch: Dispatch)=>({
     dispatch(setPopularDishes(data)),
   setNewDishes: (data: Product[])=> 
     dispatch(setNewDishes(data)),
+  setTopUsers: (data: Member[])=> 
+    dispatch(setTopUsers(data)),
 })
 
 export default function HomePage(){
-  const {setPopularDishes, setNewDishes}= actionDispatch(useDispatch());
+  const {setPopularDishes, setNewDishes, setTopUsers}= actionDispatch(useDispatch());
   
   useEffect(()=>{
     
@@ -43,6 +47,10 @@ export default function HomePage(){
     }).then(data=>{setNewDishes(data)})
       .catch(err=>{console.log("err", err);})
 
+    const member=new MemberService();
+    member.getTopUsers()
+    .then(data=>{setTopUsers(data)})
+    .catch(err=>{console.log("err", err);})
   }, [])
 
   return (
