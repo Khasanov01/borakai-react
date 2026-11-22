@@ -7,19 +7,48 @@ import {
 import Badge from "@mui/material/Badge";
 import Pagination from "@mui/material/Pagination";
 import PaginationItem from "@mui/material/PaginationItem";
+import { useEffect, useState } from "react";
+import ProductService from "../services/ProductService";
+import { Product, ProductInquiry } from "../../../lib/types/product";
+import { ProductCollection } from "../../../lib/enums/product.enum";
+import { setProducts } from "./slice";
+import { useDispatch, useSelector } from "react-redux";
+import { createSelector } from "@reduxjs/toolkit";
+import { RetrieveProducts } from "./selector";
+import { serverApi } from "../../../lib/config";
 
-const products = [
-  { id: 1, product_name: "Lavash", count: 11, imagePath: "/img/lavash.webp" },
-  { id: 2, product_name: "Kebab", count: 5, imagePath: "/img/kebab.webp" },
-  { id: 3, product_name: "Lavash", count: 0, imagePath: "/img/lavash.webp" },
-  { id: 4, product_name: "Kebab", count: 14, imagePath: "/img/kebab.webp" },
-  { id: 5, product_name: "Lavash", count: 71, imagePath: "/img/lavash.webp" },
-  { id: 6, product_name: "Kebab", count: 12, imagePath: "/img/kebab.webp" },
-  { id: 7, product_name: "Lavash", count: 7, imagePath: "/img/lavash.webp" },
-  { id: 8, product_name: "Kebab", count: 0, imagePath: "/img/kebab.webp" },
-];
+/* REDUX SLICE & SELECTOR */
+const actionDispatch=(dispatch: Dispatch)=>({
+  setProducts: (data: Product[])=> 
+    dispatch(setProducts(data)),
+});
+
+const productsRetriever=createSelector(
+    RetrieveProducts,
+    (products)=>({ products })
+)
 
 export default function Products() {
+  const { setProducts }=actionDispatch(useDispatch());
+  const { products }=useSelector(productsRetriever);
+
+  const [productSearch, setProductSearch]=useState<ProductInquiry>({
+      page: 1,
+      limit: 8,
+      order: "created_at",
+      product_collection: ProductCollection.DISH,
+      search: "",
+    });
+  
+  useEffect(()=>{
+    const product= new ProductService();
+    product.getProducts(productSearch)
+    .then((data) => {
+        setProducts(data);
+    })
+    .catch(err => console.log(err))
+  }, [])
+  
   return (
     <div className={"products"}>
       <Container>
@@ -94,14 +123,19 @@ export default function Products() {
 
             <Stack className={"product-wrapper"}>
               {products.length !== 0 ? (
-                products.map((product) => {
+                products.map((product: Product) => {
+                  const imagePath: string = `${serverApi}/${product.product_images[0]}`;
+                  const sizeVolume=product.product_collection===ProductCollection.DISH 
+                  ? product.product_volume + " litre"
+                  : product.product_size + " size";
+
                   return (
                     <Stack key={product.id} className={"product-card"}>
                       <Stack
                         className={"product-img"}
-                        sx={{ backgroundImage: `url(${product.imagePath})` }}
+                        sx={{ backgroundImage: `url(${imagePath})` }}
                       >
-                        <div className={"product-sale"}>NORMAL</div>
+                        <div className={"product-sale"}>{sizeVolume}</div>
                         <Button className={"shop-btn"}>
                           <img
                             src={"/icons/shopping-cart.svg"}
@@ -109,10 +143,10 @@ export default function Products() {
                           />
                         </Button>
                         <Button className={"view-btn"} sx={{ right: "36px" }}>
-                          <Badge badgeContent={product.count} color="secondary">
+                          <Badge badgeContent={product.product_views} color="secondary">
                             <RemoveRedEyeIcon
                               sx={{
-                                color: product.count === 0 ? "gray" : "white",
+                                color: product.product_views === 0 ? "gray" : "white",
                               }}
                             />
                           </Badge>
@@ -124,7 +158,7 @@ export default function Products() {
                         </span>
                         <div className={"product-price"}>
                           <MonetizationOnIcon />
-                          {14}
+                          {product.product_price}
                         </div>
                       </Box>
                     </Stack>
@@ -138,8 +172,11 @@ export default function Products() {
 
           <Stack className={"pagination-section"}>
             <Pagination
-              count={3}
-              page={1}
+              count={products.length !==0 
+                ?  productSearch.page + 1
+                :  productSearch.page
+              }
+              page={productSearch.page}
               renderItem={(item) => (
                 <PaginationItem
                   {...item}

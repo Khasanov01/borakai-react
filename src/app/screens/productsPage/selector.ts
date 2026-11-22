@@ -3,16 +3,16 @@ import { AppRootState, ProductsPageState } from "../../../lib/types/screen";
 
 
 export const RetrieveRestaurant=createSelector(
-    (state: AppRootState)=>state.productPage,
-    (productPage: ProductsPageState)=> productPage.restaurant
+    (state: AppRootState)=>state.productsPage,
+    (productsPage: ProductsPageState)=> productsPage.restaurant
 );
 
 export const RetrieveChosenProduct=createSelector(
-    (state: AppRootState)=>state.productPage,
-    (productPage: ProductsPageState)=> productPage.chosenProduct
+    (state: AppRootState)=>state.productsPage,
+    (productsPage: ProductsPageState)=> productsPage.chosenProduct
 );
 
 export const RetrieveProducts=createSelector(
-    (state: AppRootState)=>state.productPage,
-    (productPage: ProductsPageState)=> productPage.products
+    (state: AppRootState)=>state.productsPage,
+    (productsPage: ProductsPageState)=> productsPage.products
 );
