@@ -3,7 +3,7 @@ import { HomePageState } from "../../../lib/types/screen";
 
 
 
-const initial_state: HomePageState ={
+const initialState: HomePageState ={
     popularDishes: [],
     newDishes: [],
     topUsers: [],
@@ -11,7 +11,7 @@ const initial_state: HomePageState ={
 
 const HomePageSlice= createSlice({
     name: "homePage",
-    initialState: initial_state,
+    initialState: initialState,
     reducers: {
         setPopularDishes: (state, action)=>{
            state.popularDishes=action.payload;
