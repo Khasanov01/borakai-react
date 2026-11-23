@@ -10,12 +10,13 @@ import PaginationItem from "@mui/material/PaginationItem";
 import { ChangeEvent, useEffect, useState } from "react";
 import ProductService from "../services/ProductService";
 import { Product, ProductInquiry } from "../../../lib/types/product";
-import { ProductCollection } from "../../../lib/enums/product.enum";
+import { ProductCollection, ProductVolume } from "../../../lib/enums/product.enum";
 import { setProducts } from "./slice";
 import { useDispatch, useSelector } from "react-redux";
 import { createSelector, Dispatch } from "@reduxjs/toolkit";
 import { RetrieveProducts } from "./selector";
 import { serverApi } from "../../../lib/config";
+import { useHistory } from "react-router-dom";
 
 /* REDUX SLICE & SELECTOR */
 const actionDispatch=(dispatch: Dispatch)=>({
@@ -40,6 +41,7 @@ export default function Products() {
     });
   
   const [searchText, setSearchText] = useState<string>("");
+  const history=useHistory();
 
   useEffect(()=>{
     const product= new ProductService();
@@ -74,6 +76,10 @@ export default function Products() {
   const searchProductHandler=()=>{
     setProductSearch({...productSearch, search: searchText});
   };
+
+  const chooseDishHandler=(id: string)=>{
+    history.push(`/products/${id}`)
+  }
 
   return (
     <div className={"products"}>
@@ -193,12 +199,15 @@ export default function Products() {
               {products.length !== 0 ? (
                 products.map((product: Product) => {
                   const imagePath: string = `${serverApi}/${product.product_images[0]}`;
-                  const sizeVolume=product.product_collection===ProductCollection.DISH 
-                  ? product.product_volume + " litre"
+                  const sizeVolume: string=product.product_collection===ProductCollection.DRINK
+                  ? ProductVolume[product.product_volume] + " litre"
                   : product.product_size + " size";
 
                   return (
-                    <Stack key={product.id} className={"product-card"}>
+                    <Stack key={product.id} 
+                      className={"product-card"}
+                      onClick={()=>chooseDishHandler(product.id)}
+                    >
                       <Stack
                         className={"product-img"}
                         sx={{ backgroundImage: `url(${imagePath})` }}

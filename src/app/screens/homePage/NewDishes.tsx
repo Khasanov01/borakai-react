@@ -11,6 +11,7 @@ import { RetrieveNewDishes } from "./selector";
 import { useSelector } from "react-redux";
 import { serverApi } from "../../../lib/config";
 import { Product } from "../../../lib/types/product";
+import { ProductCollection, ProductVolume } from "../../../lib/enums/product.enum";
 
 /* REDUX SELECTOR */
 
@@ -31,6 +32,10 @@ export default function NewDishes() {
               {newDishes.length !== 0 ? (
                 newDishes.map((product: Product) => {
                   const imagePath: string=`${serverApi}/${product.product_images[0]}`;
+                  const sizeVolume: string=product.product_collection===ProductCollection.DRINK
+                    ? ProductVolume[product.product_volume] + " litre"
+                    : product.product_size + " size";
+                  
                   return (
                     <Card
                       key={product.id}
@@ -38,7 +43,7 @@ export default function NewDishes() {
                       className={"card"}
                     >
                       <CardOverflow>
-                        <div className="product-sale">NORMAL</div>
+                        <div className="product-sale">{sizeVolume}</div>
                         <AspectRatio ratio="1">
                           <img src={imagePath} alt="" />
                         </AspectRatio>
