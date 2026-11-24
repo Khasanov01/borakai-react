@@ -27,7 +27,7 @@ const actionDispatch=(dispatch: Dispatch)=>({
 const productsRetriever=createSelector(
     RetrieveProducts,
     (products)=>({ products })
-)
+);
 
 export default function Products() {
   const { setProducts }=actionDispatch(useDispatch());

@@ -24,10 +24,26 @@ class ProductService{
             console.log("getProducts:", status, data)
             return data;
         } catch (err) {
-            console.log("getProducts error:", err);
+          console.log("getProducts error:", err);
           throw err;
         }
 
+    }
+    
+    public async getProduct(product_id:string): Promise<Product> {
+        try{
+           const url: string=`${this.domain}/product/${product_id}`
+           const response= await axios.get(url, {withCredentials: true})
+           console.log("axiosResponse:", response)
+
+           const {data, status}=response
+           console.log("getProduct:", status, data)
+            
+           return data;
+        } catch(err){
+          console.log("getProduct error:", err);
+          throw err;
+        }
     }
 }
 

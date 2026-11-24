@@ -8,7 +8,7 @@ export default function ProductsPage(){
     return (
         <div className="products-page">
           <Switch>
-            <Route path={`${path}/:productId`}>
+            <Route path={`${path}/:product_id`}>
               <ChosenProduct />
             </Route>
             <Route path={`${path}`}>
