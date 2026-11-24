@@ -25,6 +25,22 @@ class MemberService {
             throw err;
         }
     }
+
+    public async getRestaurant(): Promise<Member>{
+       try {
+         const url: string=this.domain + "/member/restaurant";
+         const response = await  axios.get(url);
+         console.log("axiosResponse:", response);
+
+         const { data, status } = response;
+         console.log("getRestaurant:", status, data);
+
+         return data;
+       } catch(err){
+        console.log("error, getRestaurant:", err)
+        throw err
+       }
+    }
 }
 
 export default MemberService;

@@ -13,17 +13,26 @@ import { useParams } from "react-router-dom";
 import { useEffect } from "react";
 import ProductService from "../services/ProductService";
 import { createSelector, Dispatch } from "@reduxjs/toolkit";
-import { setChosenProduct } from "./slice";
+import { setChosenProduct, setRestaurant } from "./slice";
 import { Product } from "../../../lib/types/product";
 import { useDispatch, useSelector } from "react-redux";
-import { RetrieveChosenProduct } from "./selector";
+import { RetrieveChosenProduct, RetrieveRestaurant } from "./selector";
 import { serverApi } from "../../../lib/config";
+import MemberService from "../services/MemberService";
+import { Member } from "../../../lib/types/member";
 
 /* REDUX SLICE & SELECTOR */
 const actionDispatch=(dispatch: Dispatch)=>({
   setChosenProduct: (data: Product)=> 
     dispatch(setChosenProduct(data)),
+  setRestaurant: (data: Member)=> 
+    dispatch(setRestaurant(data)),
 });
+
+const restaurantRetriever=createSelector(
+    RetrieveRestaurant,
+    (restaurant)=>({ restaurant })
+);
 
 const chosenProductRetriever=createSelector(
     RetrieveChosenProduct,
@@ -32,8 +41,10 @@ const chosenProductRetriever=createSelector(
 
 export default function ChosenProduct() {
   const { product_id }=useParams<{product_id: string}>();
-  const { setChosenProduct }=actionDispatch(useDispatch());
+  const { setRestaurant, setChosenProduct }=actionDispatch(useDispatch());
+  const { restaurant }=useSelector(restaurantRetriever);
   const { chosenProduct }=useSelector(chosenProductRetriever);
+
 
   useEffect(()=>{
     const product= new ProductService();
@@ -41,7 +52,14 @@ export default function ChosenProduct() {
     .then((data)=>{
       setChosenProduct(data);
     })
-    .catch(err=>console.log("error:", err))
+    .catch(err=>console.log("error:", err));
+
+    const member= new MemberService();
+    member.getRestaurant()
+    .then((data) =>{
+      setRestaurant(data);
+    })
+    .catch((err) => console.log(err))
   },[])
 
   return (
@@ -70,8 +88,8 @@ export default function ChosenProduct() {
         <Stack className={"chosen-product-info"}>
           <Box className={"info-box"}>
             <strong className={"product-name"}>{chosenProduct?.product_name}</strong>
-            <span className={"resto-name"}>Borakai</span>
-            <span className={"resto-name"}>010-2469-4424</span>
+            <span className={"resto-name"}>{restaurant?.member_nick}</span>
+            <span className={"resto-name"}>{restaurant?.member_phone}</span>
             <Box className={"rating-box"}>
               <Rating name="half-rating" defaultValue={2.5} precision={0.5} />
               <div className={"evaluation-box"}>
