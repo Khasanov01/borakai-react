@@ -8,16 +8,28 @@ import {
   DeleteForever as DeleteForeverIcon,
   ShoppingCart as ShoppingCartIcon,
 } from "@mui/icons-material";
+import { CartItem } from "../../../lib/types/common";
+import { serverApi } from "../../../lib/config";
 
-const products = [
-  { name: "Lavash", imagePath: "/img/lavash.webp" },
-  { name: "Kebab", imagePath: "/img/kebab.webp" },
-  { name: "Sushi", imagePath: "/img/food-city.webp" },
-];
+interface BasketType {
+  cartItems: CartItem[];
+  onAdd:(item: CartItem)=>void;
+  onDelete:(item: CartItem)=>void;
+  onRemove:(item: CartItem)=>void;
+  onDeleteAll:()=>void;
+}
 
-export default function Basket() {
+export default function Basket(props: BasketType ) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open: boolean = Boolean(anchorEl);
+  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll }=props;
+
+  const itemsPrice: number= cartItems.reduce(
+    (amount: number, item: CartItem)=> amount + item.price * item.quantity,
+    0
+  )
+  const shippingCost: number=itemsPrice<100 ? 5 : 0;
+  const totalPrice=itemsPrice + shippingCost
 
   /** HANDLERS **/
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -38,7 +50,7 @@ export default function Basket() {
         aria-expanded={open ? "true" : undefined}
         onClick={handleClick}
       >
-        <Badge badgeContent={products.length} color="secondary">
+        <Badge badgeContent={cartItems.length} color="secondary">
           <img src={"/icons/shopping-cart.svg"} />
         </Badge>
       </IconButton>
@@ -80,7 +92,7 @@ export default function Basket() {
       >
         <Stack className={"basket-frame"}>
           <Box className={"all-check-box"}>
-            {products.length ? (
+            {cartItems.length===0 ? (
               <div>Cart is empty!</div>
             ) : (
               <Stack flexDirection={"row"}>
@@ -88,6 +100,7 @@ export default function Basket() {
                 <DeleteForeverIcon
                   sx={{ ml: "5px", cursor: "pointer" }}
                   color={"primary"}
+                  onClick={onDeleteAll}
                 />
               </Stack>
             )}
@@ -95,19 +108,26 @@ export default function Basket() {
 
           <Box className={"orders-main-wrapper"}>
             <Box className={"orders-wrapper"}>
-              {products.map((item: any, index: number) => {
+              {cartItems.map((item: CartItem) => {
+                const imagePath: string=`${serverApi}/${item.image}`
                 return (
-                  <Box className={"basket-info-box"} key={index}>
+                  <Box className={"basket-info-box"} key={item.id}>
                     <div className={"cancel-btn"}>
-                      <CancelIcon color={"primary"} />
+                      <CancelIcon color={"primary"} 
+                      onClick={()=>onDelete(item)}
+                      />
                     </div>
-                    <img src={item.imagePath} className={"product-img"} />
+                    <img src={imagePath} className={"product-img"} />
                     <span className={"product-name"}>{item.name}</span>
-                    <p className={"product-price"}>$10 x 3</p>
+                    <p className={"product-price"}>${item.price} x {item.quantity}</p>
                     <Box sx={{ minWidth: 120 }}>
                       <div className="col-2">
-                        <button className="remove">-</button>
-                        <button className="add">+</button>
+                        <button className="remove"
+                         onClick={()=>onRemove(item)}
+                        >-</button>
+                        <button className="add"
+                         onClick={()=>onAdd(item)}
+                        >+</button>
                       </div>
                     </Box>
                   </Box>
@@ -115,9 +135,9 @@ export default function Basket() {
               })}
             </Box>
           </Box>
-          {products.length ? (
+          {cartItems.length!==0 ? (
             <Box className={"basket-order"}>
-              <span className={"price"}>Total: $95 (90 + 5)</span>
+              <span className={"price"}>Total: ${totalPrice} ({itemsPrice} + {shippingCost})</span>
               <Button startIcon={<ShoppingCartIcon />} variant={"contained"}>
                 Order
               </Button>

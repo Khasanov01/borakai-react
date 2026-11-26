@@ -20,6 +20,7 @@ import { RetrieveChosenProduct, RetrieveRestaurant } from "./selector";
 import { serverApi } from "../../../lib/config";
 import MemberService from "../services/MemberService";
 import { Member } from "../../../lib/types/member";
+import { CartItem } from "../../../lib/types/common";
 
 /* REDUX SLICE & SELECTOR */
 const actionDispatch=(dispatch: Dispatch)=>({
@@ -39,7 +40,12 @@ const chosenProductRetriever=createSelector(
     (chosenProduct)=>({ chosenProduct })
 );
 
-export default function ChosenProduct() {
+interface ChosenProductType{
+  onAdd:(item:CartItem) => void;
+}
+
+export default function ChosenProduct(props: ChosenProductType) {
+  const {onAdd}=props;
   const { product_id }=useParams<{product_id: string}>();
   const { setRestaurant, setChosenProduct }=actionDispatch(useDispatch());
   const { restaurant }=useSelector(restaurantRetriever);
@@ -76,7 +82,7 @@ export default function ChosenProduct() {
           >
             {chosenProduct.product_images.map((ele: string, index: number)=>{
               const imagePath: string=`${serverApi}/${ele}`
-              
+              if(!chosenProduct) return null;
               return (
                 <SwiperSlide key={index}>
                   <img className="slider-image" src={imagePath} />
@@ -109,7 +115,15 @@ export default function ChosenProduct() {
               <span>${chosenProduct?.product_price}</span>
             </div>
             <div className={"button-box"}>
-              <Button variant="contained">Add To Basket</Button>
+              <Button variant="contained" onClick={()=>{
+                onAdd({
+                  id: chosenProduct.id,
+                  quantity: 1,
+                  name: chosenProduct.product_name,
+                  price: chosenProduct.product_price,
+                  image: chosenProduct.product_images[0],
+                })
+              }}>Add To Basket</Button>
             </div>
           </Box>
         </Stack>

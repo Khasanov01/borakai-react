@@ -17,19 +17,24 @@ import { createSelector, Dispatch } from "@reduxjs/toolkit";
 import { RetrieveProducts } from "./selector";
 import { serverApi } from "../../../lib/config";
 import { useHistory } from "react-router-dom";
+import { CartItem } from "../../../lib/types/common";
 
 /* REDUX SLICE & SELECTOR */
 const actionDispatch=(dispatch: Dispatch)=>({
   setProducts: (data: Product[])=> 
     dispatch(setProducts(data)),
 });
-
 const productsRetriever=createSelector(
     RetrieveProducts,
     (products)=>({ products })
 );
 
-export default function Products() {
+interface ProductsType{
+  onAdd:(item:CartItem) => void;
+}
+
+export default function Products(props: ProductsType) {
+  const {onAdd}=props;
   const { setProducts }=actionDispatch(useDispatch());
   const { products }=useSelector(productsRetriever);
   const [productSearch, setProductSearch]=useState<ProductInquiry>({
@@ -213,7 +218,16 @@ export default function Products() {
                         sx={{ backgroundImage: `url(${imagePath})` }}
                       >
                         <div className={"product-sale"}>{sizeVolume}</div>
-                        <Button className={"shop-btn"}>
+                        <Button className={"shop-btn"} onClick={(e:any)=>{
+                          e.stopPropagation();
+                          onAdd({
+                            id: product.id,
+                            quantity: 1,
+                            name: product.product_name,
+                            price: product.product_price,
+                            image: product.product_images[0],
+                          });
+                        }}>
                           <img
                             src={"/icons/shopping-cart.svg"}
                             style={{ display: "flex" }}

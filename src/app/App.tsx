@@ -14,13 +14,24 @@ import useBasket from './hooks/useBasket'
 
 function App() {
   const location = useLocation();
-  const {}=useBasket()
+  const {cartItems, onAdd, onRemove, onDelete, onDeleteAll}=useBasket()
   return (
     <>
-      {location.pathname === "/" ? <HomeNavbar /> : <OtherNavbar />}
+      {location.pathname === "/" ? <HomeNavbar 
+       cartItems={ cartItems }
+       onAdd={onAdd}
+       onRemove={onRemove}
+       onDelete={onDelete}
+       onDeleteAll={onDeleteAll}
+       /> : <OtherNavbar cartItems={ cartItems }
+       onAdd={onAdd}
+       onRemove={onRemove}
+       onDelete={onDelete}
+       onDeleteAll={onDeleteAll}
+        />}
       <Switch>
         <Route path="/products">
-          <ProductPage />
+          <ProductPage onAdd={onAdd}/>
         </Route>
         <Route path="/orders">
           <OrdersPage />
