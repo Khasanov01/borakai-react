@@ -1,4 +1,4 @@
-import { Container, Stack, Box } from "@mui/material";
+import { Container, Stack, Box, CircularProgress } from "@mui/material";
 import { RemoveRedEye as RemoveRedEyeIcon } from "@mui/icons-material";
 import Divider from "../../components/divider";
 import Button from "@mui/material/Button";
@@ -68,6 +68,14 @@ export default function ChosenProduct(props: ChosenProductType) {
     .catch((err) => console.log(err))
   },[])
 
+  function Loading(){
+    return (
+      <Box sx={{display:"flex", justifyContent:"center", alignItems:"center", height:"80vh"}}>
+        <CircularProgress />
+      </Box>
+    )
+  }
+  if(!chosenProduct) return <Loading />;
   return (
     <div className={"chosen-product"}>
       <Box className={"title"}>Product Detail</Box>
