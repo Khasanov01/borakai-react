@@ -1,19 +1,10 @@
 import { Box, Button, Container, Stack } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
-import { CartItem } from "../../../lib/types/common";
-interface HomeNavbarType {
-  cartItems: CartItem[];
-  onAdd:(item: CartItem)=>void;
-  onDelete:(item: CartItem)=>void;
-  onRemove:(item: CartItem)=>void;
-  onDeleteAll:()=>void;
-}
 
-export default function HomeNavbar(props: HomeNavbarType) {
+export default function HomeNavbar() {
   const authMember = null;
-  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props;
-
+  
   return (
     <div className="home-navbar">
       <Container className={"navbar-container"}>
@@ -52,12 +43,7 @@ export default function HomeNavbar(props: HomeNavbarType) {
               </NavLink>
             </Box>
 
-            <Basket cartItems={cartItems}
-             onAdd={onAdd}
-             onRemove={onRemove}
-             onDelete={onDelete}
-             onDeleteAll={onDeleteAll}
-            />
+            <Basket />
 
 
             {!authMember ? (

@@ -20,7 +20,7 @@ import { RetrieveChosenProduct, RetrieveRestaurant } from "./selector";
 import { serverApi } from "../../../lib/config";
 import MemberService from "../services/MemberService";
 import { Member } from "../../../lib/types/member";
-import { CartItem } from "../../../lib/types/common";
+import { useGlobal } from "../../hooks/useGlobals";
 
 /* REDUX SLICE & SELECTOR */
 const actionDispatch=(dispatch: Dispatch)=>({
@@ -40,12 +40,9 @@ const chosenProductRetriever=createSelector(
     (chosenProduct)=>({ chosenProduct })
 );
 
-interface ChosenProductType{
-  onAdd:(item:CartItem) => void;
-}
-
-export default function ChosenProduct(props: ChosenProductType) {
-  const {onAdd}=props;
+export default function ChosenProduct() {
+  const {basket}=useGlobal()
+  const {onAdd}=basket;
   const { product_id }=useParams<{product_id: string}>();
   const { setRestaurant, setChosenProduct }=actionDispatch(useDispatch());
   const { restaurant }=useSelector(restaurantRetriever);

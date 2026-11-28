@@ -10,19 +10,13 @@ import {
 } from "@mui/icons-material";
 import { CartItem } from "../../../lib/types/common";
 import { serverApi } from "../../../lib/config";
+import { useGlobal } from "../../hooks/useGlobals";
 
-interface BasketType {
-  cartItems: CartItem[];
-  onAdd:(item: CartItem)=>void;
-  onDelete:(item: CartItem)=>void;
-  onRemove:(item: CartItem)=>void;
-  onDeleteAll:()=>void;
-}
-
-export default function Basket(props: BasketType ) {
+export default function Basket( ) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open: boolean = Boolean(anchorEl);
-  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll }=props;
+  const {basket}=useGlobal()
+  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll }=basket;
 
   const itemsPrice: number= cartItems.reduce(
     (amount: number, item: CartItem)=> amount + item.price * item.quantity,

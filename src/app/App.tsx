@@ -10,28 +10,17 @@ import OtherNavbar from './components/headers/OtherNavbar'
 import '../css/app.css'
 import '../css/navbar.css'
 import '../css/footer.css'
-import useBasket from './hooks/useBasket'
+
 
 function App() {
   const location = useLocation();
-  const {cartItems, onAdd, onRemove, onDelete, onDeleteAll}=useBasket()
+  
   return (
     <>
-      {location.pathname === "/" ? <HomeNavbar 
-       cartItems={ cartItems }
-       onAdd={onAdd}
-       onRemove={onRemove}
-       onDelete={onDelete}
-       onDeleteAll={onDeleteAll}
-       /> : <OtherNavbar cartItems={ cartItems }
-       onAdd={onAdd}
-       onRemove={onRemove}
-       onDelete={onDelete}
-       onDeleteAll={onDeleteAll}
-        />}
+      {location.pathname === "/" ? <HomeNavbar /> : <OtherNavbar />}
       <Switch>
         <Route path="/products">
-          <ProductPage onAdd={onAdd}/>
+          <ProductPage />
         </Route>
         <Route path="/orders">
           <OrdersPage />

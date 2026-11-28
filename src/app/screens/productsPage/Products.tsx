@@ -17,7 +17,6 @@ import { createSelector, Dispatch } from "@reduxjs/toolkit";
 import { RetrieveProducts } from "./selector";
 import { serverApi } from "../../../lib/config";
 import { useHistory } from "react-router-dom";
-import { CartItem } from "../../../lib/types/common";
 import { useGlobal } from "../../hooks/useGlobals";
 
 /* REDUX SLICE & SELECTOR */
@@ -30,13 +29,9 @@ const productsRetriever=createSelector(
     (products)=>({ products })
 );
 
-interface ProductsType{
-  onAdd:(item:CartItem) => void;
-}
-
-export default function Products(props: ProductsType) {
-  const {onAdd}=props;
-  const { brand }=useGlobal()
+export default function Products() {
+  const { brand, basket}=useGlobal()
+  const {onAdd}=basket;
   const { setProducts }=actionDispatch(useDispatch());
   const { products }=useSelector(productsRetriever);
   const [productSearch, setProductSearch]=useState<ProductInquiry>({

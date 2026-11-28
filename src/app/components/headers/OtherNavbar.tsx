@@ -1,19 +1,9 @@
 import { Box, Button, Container, Stack } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
-import { CartItem } from "../../../lib/types/common";
 
-interface OtherNavbarType {
-  cartItems: CartItem[];
-  onAdd:(item: CartItem)=>void;
-  onDelete:(item: CartItem)=>void;
-  onRemove:(item: CartItem)=>void;
-  onDeleteAll:()=>void;
-}
-
-export default function OtherNavbar(props: OtherNavbarType) {
+export default function OtherNavbar() {
   const authMember = null;
-  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll }=props;
 
   return (
     <div className="other-navbar">
@@ -68,13 +58,7 @@ export default function OtherNavbar(props: OtherNavbarType) {
                 Help
               </NavLink>
             </Box>
-            <Basket 
-            cartItems={ cartItems }
-            onAdd={onAdd}
-            onRemove={onRemove}
-            onDelete={onDelete}
-            onDeleteAll={onDeleteAll}
-            />
+            <Basket />
 
             {!authMember ? (
               <Box>
