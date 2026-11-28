@@ -18,6 +18,7 @@ import { RetrieveProducts } from "./selector";
 import { serverApi } from "../../../lib/config";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/common";
+import { useGlobal } from "../../hooks/useGlobals";
 
 /* REDUX SLICE & SELECTOR */
 const actionDispatch=(dispatch: Dispatch)=>({
@@ -35,6 +36,7 @@ interface ProductsType{
 
 export default function Products(props: ProductsType) {
   const {onAdd}=props;
+  const { brand }=useGlobal()
   const { setProducts }=actionDispatch(useDispatch());
   const { products }=useSelector(productsRetriever);
   const [productSearch, setProductSearch]=useState<ProductInquiry>({
@@ -92,7 +94,7 @@ export default function Products(props: ProductsType) {
         <Stack flexDirection={"column"} alignItems={"center"}>
           <Stack className={"avatar-big-box"}>
             <Stack className={"top-text"}>
-              <p>Borakai Restaurant</p>
+              <p>{brand} Restaurant</p>
               <Stack className={"single-search-big-box"}>
                 <input
                   type={"search"}
