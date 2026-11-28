@@ -1,0 +1,140 @@
+import { Modal, Fade, Fab, Stack, TextField, Box } from "@mui/material";
+import { styled } from "@mui/material/styles";
+import LoginIcon from "@mui/icons-material/Login";
+import { useGlobal } from "../../hooks/useGlobal";
+
+const ModalImg = styled("img")({
+  width: "62%",
+  height: "100%",
+  borderRadius: "10px",
+  background: "#000",
+  marginTop: "9px",
+  marginLeft: "10px",
+});
+
+export default function AuthenticationModal() {
+  const { loginOpen, signupOpen, setSignupOpen, setLoginOpen } = useGlobal();
+
+  return (
+    <div>
+      <Modal
+        aria-labelledby="transition-modal-title"
+        aria-describedby="transition-modal-description"
+        open={signupOpen}
+        onClose={() => setSignupOpen(false)}
+        closeAfterTransition
+        BackdropProps={{
+          timeout: 500,
+        }}
+      >
+        <Fade in={signupOpen}>
+          <Box
+            sx={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%, -50%)",
+              width: 800,
+              bgcolor: "background.paper",
+              border: "2px solid #000",
+              boxShadow: 24,
+              p: 2,
+            }}
+          >
+            <Stack direction="row">
+              <ModalImg src="/img/auth.webp" alt="camera" />
+              <Stack sx={{ marginLeft: "69px", alignItems: "center" }}>
+                <h2>Signup Form</h2>
+                <TextField
+                  sx={{ marginTop: "7px" }}
+                  id="outlined-basic"
+                  label="username"
+                  variant="outlined"
+                />
+                <TextField
+                  sx={{ my: "17px" }}
+                  id="outlined-basic"
+                  label="phone number"
+                  variant="outlined"
+                />
+                <TextField
+                  id="outlined-basic"
+                  label="password"
+                  variant="outlined"
+                />
+                <Fab
+                  sx={{ marginTop: "30px", width: "120px" }}
+                  variant="extended"
+                  color="primary"
+                >
+                  <LoginIcon sx={{ mr: 1 }} />
+                  Signup
+                </Fab>
+              </Stack>
+            </Stack>
+          </Box>
+        </Fade>
+      </Modal>
+
+      <Modal
+        aria-labelledby="transition-modal-title"
+        aria-describedby="transition-modal-description"
+        open={loginOpen}
+        onClose={() => setLoginOpen(false)}
+        closeAfterTransition
+        BackdropProps={{
+          timeout: 500,
+        }}
+      >
+        <Fade in={loginOpen}>
+          <Box
+            sx={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%, -50%)",
+              width: 700,
+              bgcolor: "background.paper",
+              border: "2px solid #000",
+              boxShadow: 24,
+              p: 2,
+            }}
+          >
+            <Stack direction="row">
+              <ModalImg src="/img/auth.webp" alt="camera" />
+              <Stack
+                sx={{
+                  marginLeft: "65px",
+                  marginTop: "25px",
+                  alignItems: "center",
+                }}
+              >
+                <h2>Login Form</h2>
+                <TextField
+                  id="outlined-basic"
+                  label="username"
+                  variant="outlined"
+                  sx={{ my: "10px" }}
+                />
+                <TextField
+                  id="outlined-basic"
+                  label="password"
+                  variant="outlined"
+                  type="password"
+                />
+                <Fab
+                  sx={{ marginTop: "27px", width: "120px" }}
+                  variant="extended"
+                  color="primary"
+                >
+                  <LoginIcon sx={{ mr: 1 }} />
+                  Login
+                </Fab>
+              </Stack>
+            </Stack>
+          </Box>
+        </Fade>
+      </Modal>
+    </div>
+  );
+}

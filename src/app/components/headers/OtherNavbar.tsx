@@ -1,9 +1,12 @@
-import { Box, Button, Container, Stack } from "@mui/material";
+import { Box, Button, Container, ListItemIcon, Menu, MenuItem, Stack } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
+import { useGlobal } from "../../hooks/useGlobal";
+import { Logout } from "@mui/icons-material";
 
 export default function OtherNavbar() {
   const authMember = null;
+  const { anchor, setAnchor, setLoginOpen } = useGlobal();
 
   return (
     <div className="other-navbar">
@@ -62,7 +65,10 @@ export default function OtherNavbar() {
 
             {!authMember ? (
               <Box>
-                <Button variant="contained" className="login-button">
+                <Button variant="contained" 
+                  className="login-button"
+                  onClick={()=>setLoginOpen(true)}
+                >
                   Login
                 </Button>
               </Box>
@@ -71,8 +77,51 @@ export default function OtherNavbar() {
                 className="user-avatar"
                 src={"/icons/default-user.svg"}
                 aria-haspopup={"true"}
+                onClick={(e)=> setAnchor(e.currentTarget)}
               />
             )}
+            <Menu
+              anchorEl={anchor}
+              id="account-menu"
+              open={Boolean(anchor)}
+              onClose={() => setAnchor(null)}
+              onClick={() => setAnchor(null)}
+              PaperProps={{
+                elevation: 0,
+                sx: {
+                  overflow: "visible",
+                  filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
+                  mt: 1.5,
+                  "& .MuiAvatar-root": {
+                    width: 32,
+                    height: 32,
+                    ml: -0.5,
+                    mr: 1,
+                  },
+                  "&:before": {
+                    content: '""',
+                    display: "block",
+                    position: "absolute",
+                    top: 0,
+                    right: 14,
+                    width: 10,
+                    height: 10,
+                    bgcolor: "background.paper",
+                    transform: "translateY(-50%) rotate(45deg)",
+                    zIndex: 0,
+                  },
+                },
+              }}
+              transformOrigin={{ horizontal: "right", vertical: "top" }}
+              anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+            >
+              <MenuItem>
+                <ListItemIcon>
+                  <Logout fontSize="small" style={{ color: "blue" }} />
+                </ListItemIcon>
+                Logout
+              </MenuItem>
+            </Menu>
           </Stack>
         </Stack>
       </Container>
