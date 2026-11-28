@@ -10,20 +10,20 @@ import {
 } from "@mui/icons-material";
 import { CartItem } from "../../../lib/types/common";
 import { serverApi } from "../../../lib/config";
-import { useGlobal } from "../../hooks/useGlobals";
+import { useGlobal } from "../../hooks/useGlobal";
 
-export default function Basket( ) {
+export default function Basket() {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open: boolean = Boolean(anchorEl);
-  const {basket}=useGlobal()
-  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll }=basket;
+  const { basket } = useGlobal()
+  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = basket;
 
-  const itemsPrice: number= cartItems.reduce(
-    (amount: number, item: CartItem)=> amount + item.price * item.quantity,
+  const itemsPrice: number = cartItems.reduce(
+    (amount: number, item: CartItem) => amount + item.price * item.quantity,
     0
   )
-  const shippingCost: number=itemsPrice<100 ? 5 : 0;
-  const totalPrice=itemsPrice + shippingCost
+  const shippingCost: number = itemsPrice < 100 ? 5 : 0;
+  const totalPrice = itemsPrice + shippingCost
 
   /** HANDLERS **/
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -86,7 +86,7 @@ export default function Basket( ) {
       >
         <Stack className={"basket-frame"}>
           <Box className={"all-check-box"}>
-            {cartItems.length===0 ? (
+            {cartItems.length === 0 ? (
               <div>Cart is empty!</div>
             ) : (
               <Stack flexDirection={"row"}>
@@ -103,12 +103,12 @@ export default function Basket( ) {
           <Box className={"orders-main-wrapper"}>
             <Box className={"orders-wrapper"}>
               {cartItems.map((item: CartItem) => {
-                const imagePath: string=`${serverApi}/${item.image}`
+                const imagePath: string = `${serverApi}/${item.image}`
                 return (
                   <Box className={"basket-info-box"} key={item.id}>
                     <div className={"cancel-btn"}>
-                      <CancelIcon color={"primary"} 
-                      onClick={()=>onDelete(item)}
+                      <CancelIcon color={"primary"}
+                        onClick={() => onDelete(item)}
                       />
                     </div>
                     <img src={imagePath} className={"product-img"} />
@@ -117,10 +117,10 @@ export default function Basket( ) {
                     <Box sx={{ minWidth: 120 }}>
                       <div className="col-2">
                         <button className="remove"
-                         onClick={()=>onRemove(item)}
+                          onClick={() => onRemove(item)}
                         >-</button>
                         <button className="add"
-                         onClick={()=>onAdd(item)}
+                          onClick={() => onAdd(item)}
                         >+</button>
                       </div>
                     </Box>
@@ -129,7 +129,7 @@ export default function Basket( ) {
               })}
             </Box>
           </Box>
-          {cartItems.length!==0 ? (
+          {cartItems.length !== 0 ? (
             <Box className={"basket-order"}>
               <span className={"price"}>Total: ${totalPrice} ({itemsPrice} + {shippingCost})</span>
               <Button startIcon={<ShoppingCartIcon />} variant={"contained"}>

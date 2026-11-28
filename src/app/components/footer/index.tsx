@@ -1,7 +1,7 @@
 import { Box, Container, Stack } from "@mui/material";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
-import { useGlobal } from "../../hooks/useGlobals";
+import { useGlobal } from "../../hooks/useGlobal";
 
 const Footers = styled.div`
   width: 100%;
@@ -13,7 +13,7 @@ const Footers = styled.div`
 `;
 
 export default function Footer() {
-  const {brand}=useGlobal()
+  const { brand } = useGlobal()
   const authMember = null;
 
   return (

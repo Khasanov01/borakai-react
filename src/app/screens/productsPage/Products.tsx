@@ -17,69 +17,69 @@ import { createSelector, Dispatch } from "@reduxjs/toolkit";
 import { RetrieveProducts } from "./selector";
 import { serverApi } from "../../../lib/config";
 import { useHistory } from "react-router-dom";
-import { useGlobal } from "../../hooks/useGlobals";
+import { useGlobal } from "../../hooks/useGlobal";
 
 /* REDUX SLICE & SELECTOR */
-const actionDispatch=(dispatch: Dispatch)=>({
-  setProducts: (data: Product[])=> 
+const actionDispatch = (dispatch: Dispatch) => ({
+  setProducts: (data: Product[]) =>
     dispatch(setProducts(data)),
 });
-const productsRetriever=createSelector(
-    RetrieveProducts,
-    (products)=>({ products })
+const productsRetriever = createSelector(
+  RetrieveProducts,
+  (products) => ({ products })
 );
 
 export default function Products() {
-  const { brand, basket}=useGlobal()
-  const {onAdd}=basket;
-  const { setProducts }=actionDispatch(useDispatch());
-  const { products }=useSelector(productsRetriever);
-  const [productSearch, setProductSearch]=useState<ProductInquiry>({
-      page: 1,
-      limit: 8,
-      order: "created_at",
-      product_collection: ProductCollection.DISH,
-      search: "",
-    });
-  
-  const [searchText, setSearchText] = useState<string>("");
-  const history=useHistory();
+  const { brand, basket } = useGlobal()
+  const { onAdd } = basket;
+  const { setProducts } = actionDispatch(useDispatch());
+  const { products } = useSelector(productsRetriever);
+  const [productSearch, setProductSearch] = useState<ProductInquiry>({
+    page: 1,
+    limit: 8,
+    order: "created_at",
+    product_collection: ProductCollection.DISH,
+    search: "",
+  });
 
-  useEffect(()=>{
-    const product= new ProductService();
+  const [searchText, setSearchText] = useState<string>("");
+  const history = useHistory();
+
+  useEffect(() => {
+    const product = new ProductService();
     product.getProducts(productSearch)
-    .then((data) => {
+      .then((data) => {
         setProducts(data);
-    })
-    .catch(err => console.log(err))
+      })
+      .catch(err => console.log(err))
   }, [productSearch]); //componentDidUpdate
-  
-  useEffect(()=>{
-    if(searchText==="") setProductSearch({...productSearch, search: ""})
+
+  useEffect(() => {
+    if (searchText === "") setProductSearch({ ...productSearch, search: "" })
   }, [searchText]);
 
   /* HANDLERS */
 
   const searchCollectionHandler = (collection: ProductCollection) => {
-    productSearch.page=1;
-    productSearch.product_collection=collection;
-    setProductSearch({...productSearch});
+    productSearch.page = 1;
+    productSearch.product_collection = collection;
+    setProductSearch({ ...productSearch });
   };
 
-  const searchOrderHandler = (order: string)=>{
-    setProductSearch({...productSearch, page: 1, order});
+  const searchOrderHandler = (order: string) => {
+    setProductSearch({ ...productSearch, page: 1, order });
   };
 
-  const paginationHandler = (e:ChangeEvent<any>, value: number) => {
+  const paginationHandler = (e: ChangeEvent<any>, value: number) => {
     console.log("event:", e);
-    setProductSearch({...productSearch, page: value});
+    setProductSearch({ ...productSearch, page: value });
   };
 
-  const searchProductHandler=()=>{
-    setProductSearch({...productSearch, search: searchText});
+  const searchProductHandler = () => {
+    setProductSearch({ ...productSearch, search: searchText });
   };
 
-  const chooseDishHandler=(id: string)=>{
+  const chooseDishHandler = (id: string) => {
     history.push(`/products/${id}`)
   }
 
@@ -97,9 +97,9 @@ export default function Products() {
                   name={"singleResearch"}
                   placeholder={"Type here"}
                   value={searchText}
-                  onChange={(e:any)=>setSearchText(e.target.value)}
-                  onKeyDown={(e:any)=>{
-                    if(e.key === "Enter") searchProductHandler();
+                  onChange={(e: any) => setSearchText(e.target.value)}
+                  onKeyDown={(e: any) => {
+                    if (e.key === "Enter") searchProductHandler();
                   }}
                 />
                 <Button
@@ -118,11 +118,11 @@ export default function Products() {
             <Stack className={"dishes-filter"}>
               <Button
                 variant={"contained"}
-                color={productSearch.order=="created_at" 
-                ? "primary" 
-                : "secondary"}
+                color={productSearch.order == "created_at"
+                  ? "primary"
+                  : "secondary"}
                 className={"order"}
-                onClick={()=>{
+                onClick={() => {
                   searchOrderHandler("created_at")
                 }}
               >
@@ -130,11 +130,11 @@ export default function Products() {
               </Button>
               <Button
                 variant={"contained"}
-                color={productSearch.order=="product_price" 
-                ? "primary" 
-                : "secondary"}
+                color={productSearch.order == "product_price"
+                  ? "primary"
+                  : "secondary"}
                 className={"order"}
-                onClick={()=>{
+                onClick={() => {
                   searchOrderHandler("product_price")
                 }}
               >
@@ -142,11 +142,11 @@ export default function Products() {
               </Button>
               <Button
                 variant={"contained"}
-                color={productSearch.order=="product_views" 
-                ? "primary" 
-                : "secondary"}
+                color={productSearch.order == "product_views"
+                  ? "primary"
+                  : "secondary"}
                 className={"order"}
-                onClick={()=>{
+                onClick={() => {
                   searchOrderHandler("product_views")
                 }}
               >
@@ -158,40 +158,40 @@ export default function Products() {
           <Stack className={"list-category-section"}>
             <Stack className={"product-category"}>
               <div className={"category-main"}>
-                <Button variant={"contained"} 
-                color={productSearch.product_collection==ProductCollection.OTHER ? "primary" : "secondary"} 
-                onClick={()=>{
-                  searchCollectionHandler(ProductCollection.OTHER)
-                }}>
+                <Button variant={"contained"}
+                  color={productSearch.product_collection == ProductCollection.OTHER ? "primary" : "secondary"}
+                  onClick={() => {
+                    searchCollectionHandler(ProductCollection.OTHER)
+                  }}>
                   Other
                 </Button>
-                <Button variant={"contained"} 
-                color={productSearch.product_collection==ProductCollection.DESSERT ? "primary" : "secondary"} 
-                onClick={()=>{
-                  searchCollectionHandler(ProductCollection.DESSERT)
-                }}>
+                <Button variant={"contained"}
+                  color={productSearch.product_collection == ProductCollection.DESSERT ? "primary" : "secondary"}
+                  onClick={() => {
+                    searchCollectionHandler(ProductCollection.DESSERT)
+                  }}>
                   Dessert
                 </Button>
-                <Button variant={"contained"} 
-                color={productSearch.product_collection==ProductCollection.DRINK ? "primary" : "secondary"} 
-                onClick={()=>{
-                  searchCollectionHandler(ProductCollection.DRINK)
-                }}>
+                <Button variant={"contained"}
+                  color={productSearch.product_collection == ProductCollection.DRINK ? "primary" : "secondary"}
+                  onClick={() => {
+                    searchCollectionHandler(ProductCollection.DRINK)
+                  }}>
                   Drink
                 </Button>
-                <Button variant={"contained"} 
-                color={productSearch.product_collection==ProductCollection.SALAD ? "primary" : "secondary"} 
-                onClick={()=>{
-                  searchCollectionHandler(ProductCollection.SALAD)
-                }}>
+                <Button variant={"contained"}
+                  color={productSearch.product_collection == ProductCollection.SALAD ? "primary" : "secondary"}
+                  onClick={() => {
+                    searchCollectionHandler(ProductCollection.SALAD)
+                  }}>
                   Salad
                 </Button>
-                <Button 
-                variant={"contained"} 
-                color={productSearch.product_collection==ProductCollection.DISH ? "primary" : "secondary"} 
-                onClick={()=>{
-                  searchCollectionHandler(ProductCollection.DISH)
-                }}>
+                <Button
+                  variant={"contained"}
+                  color={productSearch.product_collection == ProductCollection.DISH ? "primary" : "secondary"}
+                  onClick={() => {
+                    searchCollectionHandler(ProductCollection.DISH)
+                  }}>
                   Dish
                 </Button>
               </div>
@@ -201,21 +201,21 @@ export default function Products() {
               {products.length !== 0 ? (
                 products.map((product: Product) => {
                   const imagePath: string = `${serverApi}/${product.product_images[0]}`;
-                  const sizeVolume: string=product.product_collection===ProductCollection.DRINK
-                  ? ProductVolume[product.product_volume] + " litre"
-                  : product.product_size + " size";
+                  const sizeVolume: string = product.product_collection === ProductCollection.DRINK
+                    ? ProductVolume[product.product_volume] + " litre"
+                    : product.product_size + " size";
 
                   return (
-                    <Stack key={product.id} 
+                    <Stack key={product.id}
                       className={"product-card"}
-                      onClick={()=>chooseDishHandler(product.id)}
+                      onClick={() => chooseDishHandler(product.id)}
                     >
                       <Stack
                         className={"product-img"}
                         sx={{ backgroundImage: `url(${imagePath})` }}
                       >
                         <div className={"product-sale"}>{sizeVolume}</div>
-                        <Button className={"shop-btn"} onClick={(e:any)=>{
+                        <Button className={"shop-btn"} onClick={(e: any) => {
                           e.stopPropagation();
                           onAdd({
                             id: product.id,
@@ -260,9 +260,9 @@ export default function Products() {
 
           <Stack className={"pagination-section"}>
             <Pagination
-              count={products.length !==0 
-                ?  productSearch.page + 1
-                :  productSearch.page
+              count={products.length !== 0
+                ? productSearch.page + 1
+                : productSearch.page
               }
               page={productSearch.page}
               renderItem={(item) => (

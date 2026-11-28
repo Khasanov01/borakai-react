@@ -20,59 +20,59 @@ import { RetrieveChosenProduct, RetrieveRestaurant } from "./selector";
 import { serverApi } from "../../../lib/config";
 import MemberService from "../services/MemberService";
 import { Member } from "../../../lib/types/member";
-import { useGlobal } from "../../hooks/useGlobals";
+import { useGlobal } from "../../hooks/useGlobal";
 
 /* REDUX SLICE & SELECTOR */
-const actionDispatch=(dispatch: Dispatch)=>({
-  setChosenProduct: (data: Product)=> 
+const actionDispatch = (dispatch: Dispatch) => ({
+  setChosenProduct: (data: Product) =>
     dispatch(setChosenProduct(data)),
-  setRestaurant: (data: Member)=> 
+  setRestaurant: (data: Member) =>
     dispatch(setRestaurant(data)),
 });
 
-const restaurantRetriever=createSelector(
-    RetrieveRestaurant,
-    (restaurant)=>({ restaurant })
+const restaurantRetriever = createSelector(
+  RetrieveRestaurant,
+  (restaurant) => ({ restaurant })
 );
 
-const chosenProductRetriever=createSelector(
-    RetrieveChosenProduct,
-    (chosenProduct)=>({ chosenProduct })
+const chosenProductRetriever = createSelector(
+  RetrieveChosenProduct,
+  (chosenProduct) => ({ chosenProduct })
 );
 
 export default function ChosenProduct() {
-  const {basket}=useGlobal()
-  const {onAdd}=basket;
-  const { product_id }=useParams<{product_id: string}>();
-  const { setRestaurant, setChosenProduct }=actionDispatch(useDispatch());
-  const { restaurant }=useSelector(restaurantRetriever);
-  const { chosenProduct }=useSelector(chosenProductRetriever);
+  const { basket } = useGlobal()
+  const { onAdd } = basket;
+  const { product_id } = useParams<{ product_id: string }>();
+  const { setRestaurant, setChosenProduct } = actionDispatch(useDispatch());
+  const { restaurant } = useSelector(restaurantRetriever);
+  const { chosenProduct } = useSelector(chosenProductRetriever);
 
 
-  useEffect(()=>{
-    const product= new ProductService();
+  useEffect(() => {
+    const product = new ProductService();
     product.getProduct(product_id)
-    .then((data)=>{
-      setChosenProduct(data);
-    })
-    .catch(err=>console.log("error:", err));
+      .then((data) => {
+        setChosenProduct(data);
+      })
+      .catch(err => console.log("error:", err));
 
-    const member= new MemberService();
+    const member = new MemberService();
     member.getRestaurant()
-    .then((data) =>{
-      setRestaurant(data);
-    })
-    .catch((err) => console.log(err))
-  },[])
+      .then((data) => {
+        setRestaurant(data);
+      })
+      .catch((err) => console.log(err))
+  }, [])
 
-  function Loading(){
+  function Loading() {
     return (
-      <Box sx={{display:"flex", justifyContent:"center", alignItems:"center", height:"80vh"}}>
+      <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "80vh" }}>
         <CircularProgress />
       </Box>
     )
   }
-  if(!chosenProduct) return <Loading />;
+  if (!chosenProduct) return <Loading />;
   return (
     <div className={"chosen-product"}>
       <Box className={"title"}>Product Detail</Box>
@@ -85,9 +85,9 @@ export default function ChosenProduct() {
             modules={[FreeMode, Navigation, Thumbs]}
             className="swiper-area"
           >
-            {chosenProduct.product_images.map((ele: string, index: number)=>{
-              const imagePath: string=`${serverApi}/${ele}`
-              if(!chosenProduct) return null;
+            {chosenProduct.product_images.map((ele: string, index: number) => {
+              const imagePath: string = `${serverApi}/${ele}`
+              if (!chosenProduct) return null;
               return (
                 <SwiperSlide key={index}>
                   <img className="slider-image" src={imagePath} />
@@ -110,9 +110,9 @@ export default function ChosenProduct() {
                 </div>
               </div>
             </Box>
-            <p className={"product-desc"}>{chosenProduct?.product_desc 
-            ? chosenProduct.product_desc
-            : "No Description"}
+            <p className={"product-desc"}>{chosenProduct?.product_desc
+              ? chosenProduct.product_desc
+              : "No Description"}
             </p>
             <Divider height="1" width="100%" bg="#000000" />
             <div className={"product-price"}>
@@ -120,7 +120,7 @@ export default function ChosenProduct() {
               <span>${chosenProduct?.product_price}</span>
             </div>
             <div className={"button-box"}>
-              <Button variant="contained" onClick={()=>{
+              <Button variant="contained" onClick={() => {
                 onAdd({
                   id: chosenProduct.id,
                   quantity: 1,
