@@ -75,6 +75,22 @@ class MemberService {
             throw new Error(DETAIL.ALREADY_EXIST)
         }
     }
+
+    public async logout():Promise<void>{
+        try{
+           const url : string=this.domain + "/member/logout";
+           
+           const response=await axios.post(url, {}, {withCredentials: true})
+           console.log(response)
+
+           const { data, status } = response;
+           console.log("logout:", status, data);
+
+        }catch(err){
+            console.log("error logout", err)
+            throw err
+        }
+    }
 }
 
 export default MemberService;

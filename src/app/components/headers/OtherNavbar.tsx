@@ -4,7 +4,12 @@ import Basket from "./Basket";
 import { useGlobal } from "../../hooks/useGlobal";
 import { Logout } from "@mui/icons-material";
 
-export default function OtherNavbar() {
+interface OtherNavbarType{
+  handleLogoutRequest: ()=> void;
+}
+
+export default function OtherNavbar(props: OtherNavbarType) {
+  const {handleLogoutRequest}=props;
   const { anchor, setAnchor, setLoginOpen, authMember } = useGlobal();
 
   return (
@@ -114,7 +119,7 @@ export default function OtherNavbar() {
               transformOrigin={{ horizontal: "right", vertical: "top" }}
               anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
             >
-              <MenuItem>
+              <MenuItem onClick={handleLogoutRequest}>
                 <ListItemIcon>
                   <Logout fontSize="small" style={{ color: "blue" }} />
                 </ListItemIcon>

@@ -11,14 +11,35 @@ import '../css/app.css'
 import '../css/navbar.css'
 import '../css/footer.css'
 import AuthenticationModal from './components/auth'
+import MemberService from './screens/services/MemberService'
+import { sweetTopSuccessAlert } from '../lib/sweetAlert'
+import { useGlobal } from './hooks/useGlobal'
 
 
 function App() {
   const location = useLocation();
-  
+  const {setAuthMember}=useGlobal();
+  const handleLogoutRequest=async()=>{
+    try{
+      const member= new MemberService();
+      await member.logout();
+
+      await sweetTopSuccessAlert("success", 700);
+
+      setAuthMember(null);
+      localStorage.removeItem("memberData")
+    }catch(err){
+      console.log(err);
+    }
+  }
+
   return (
     <>
-      {location.pathname === "/" ? <HomeNavbar /> : <OtherNavbar />}
+      {location.pathname === "/" ? <HomeNavbar 
+        handleLogoutRequest={handleLogoutRequest}
+      /> : <OtherNavbar 
+        handleLogoutRequest={handleLogoutRequest}
+      />}
       <Switch>
         <Route path="/products">
           <ProductPage />
