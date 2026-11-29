@@ -5,8 +5,7 @@ import { useGlobal } from "../../hooks/useGlobal";
 import { Logout } from "@mui/icons-material";
 
 export default function HomeNavbar() {
-  const authMember = null;
-  const { anchor, setAnchor, setLoginOpen, setSignupOpen } = useGlobal();
+  const { anchor, setAnchor, setLoginOpen, setSignupOpen, authMember } = useGlobal();
 
   return (
     <div className="home-navbar">

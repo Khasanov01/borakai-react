@@ -19,7 +19,7 @@ const ModalImg = styled("img")({
 });
 
 export default function AuthenticationModal() {
-  const { loginOpen, signupOpen, setSignupOpen, setLoginOpen } = useGlobal();
+  const { loginOpen, signupOpen, setSignupOpen, setLoginOpen, setAuthMember } = useGlobal();
   const [memberNick, setMemberNick]=useState<string>("");
   const [memberPassword, setMemberPassword]=useState<string>("");
 
@@ -44,6 +44,10 @@ export default function AuthenticationModal() {
 
       const member= new MemberService();
       const result= await member.login(loginInput);
+      
+      setAuthMember(result)
+      localStorage.setItem("memberData", JSON.stringify(result))
+
       setLoginOpen(false);
     } catch(err){
       setLoginOpen(false);

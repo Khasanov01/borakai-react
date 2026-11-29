@@ -1,7 +1,8 @@
 import React, {createContext, ReactNode, useState} from "react";
 import useBasket from "../hooks/useBasket";
 import { GlobalType } from "../../lib/types/global";
-
+import { Member } from "../../lib/types/member";
+import Cookies from "universal-cookie"
 
 export const GlobalContext=createContext<GlobalType | undefined>(undefined);
 
@@ -11,6 +12,14 @@ const ContextProvider: React.FC<{children: ReactNode}>=({children})=>{
     const [signupOpen, setSignupOpen]=useState<boolean>(false);
     const [loginOpen, setLoginOpen]=useState<boolean>(false);
     const [anchor, setAnchor]=useState<HTMLElement | null>(null);
+   
+    const cookies= new Cookies()
+    if(!cookies.get("acessJWT")) localStorage.removeItem("memberData")
+    const [authMember, setAuthMember]=useState<Member | null>(
+      localStorage.getItem("memberData") 
+      ? JSON.parse(localStorage.getItem("memberData") as string)
+      : null
+    ) 
 
     return ( 
       <GlobalContext.Provider value={{ 
@@ -22,6 +31,8 @@ const ContextProvider: React.FC<{children: ReactNode}>=({children})=>{
         setSignupOpen,
         anchor,
         setAnchor,
+        authMember,
+        setAuthMember,
       }}>
         {children}
       </GlobalContext.Provider>

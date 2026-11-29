@@ -1,3 +1,5 @@
+import { Member } from "./member";
+
 export interface GlobalType{
     brand: string;
     basket: any;
@@ -7,4 +9,6 @@ export interface GlobalType{
     setLoginOpen: (status: boolean)=> void;
     anchor: HTMLElement | null;
     setAnchor: (status: HTMLElement | null)=> void;
+    authMember: Member | null;
+    setAuthMember: (member: Member | null)=>void;
 }
