@@ -6,7 +6,7 @@ import { Product } from "./product"
 export interface AppRootState {
     homePage: HomePageState;
     productsPage: ProductsPageState;
-    //ordersPage
+    ordersPage: OrdersPageState;
 }
 
 /* HOMEPAGE */
