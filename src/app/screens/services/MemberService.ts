@@ -1,6 +1,6 @@
 import axios from "axios";
-import { serverApi } from "../../../lib/config";
-import { LoginInput, Member } from "../../../lib/types/member";
+import { DETAIL, serverApi } from "../../../lib/config";
+import { LoginInput, Member, SignupInput } from "../../../lib/types/member";
 
 class MemberService {
     private readonly domain: string;
@@ -56,6 +56,23 @@ class MemberService {
         } catch(err){
          console.log("error login", err)
          throw err
+        }
+    }
+
+    public async signup(input: SignupInput): Promise<Member>{
+        try{
+          const url : string=this.domain + "/member/signup";
+
+          const response=await axios.post(url, input, {withCredentials: true})
+          console.log(response)
+
+          const { data, status } = response;
+          console.log("signup:", status, data);
+
+          return data;
+        }catch(err){
+            console.log("error login", err)
+            throw new Error(DETAIL.ALREADY_EXIST)
         }
     }
 }

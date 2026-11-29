@@ -5,7 +5,7 @@ import { useGlobal } from "../../hooks/useGlobal";
 import { useState } from "react";
 import { T } from "../../../lib/types/common";
 import { DETAIL } from "../../../lib/config";
-import { LoginInput } from "../../../lib/types/member";
+import { LoginInput, SignupInput } from "../../../lib/types/member";
 import MemberService from "../../screens/services/MemberService";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 
@@ -21,6 +21,7 @@ const ModalImg = styled("img")({
 export default function AuthenticationModal() {
   const { loginOpen, signupOpen, setSignupOpen, setLoginOpen, setAuthMember } = useGlobal();
   const [memberNick, setMemberNick]=useState<string>("");
+  const [memberPhone, setMemberPhone]=useState<string>("")
   const [memberPassword, setMemberPassword]=useState<string>("");
 
   /* HANDLERS */
@@ -30,6 +31,43 @@ export default function AuthenticationModal() {
 
   const handlePassword=(e: T)=>{
     setMemberPassword(e.target.value);
+  }
+
+  const handlePhone=(e: T)=>{
+    setMemberPhone(e.target.value);
+  }
+
+  const handlePasswordKeyDown=async (e: T)=>{
+    if(e.key==="Enter" && signupOpen){
+      await handleSignupRequest();
+    }else if(e.key==="Enter" && loginOpen){
+      await handleLoginRequest();
+    }
+  }
+
+  const handleSignupRequest=async()=>{
+    try{
+      const isValid=
+        memberNick!=="" && memberPassword !=="" && memberPhone!=="";
+        
+      if(!isValid) throw new Error(DETAIL.INVALID_REQUEST)
+      
+      const signupInput: SignupInput={
+        member_nick: memberNick,
+        member_phone: memberPhone,
+        member_password: memberPassword,
+      }
+      const member= new MemberService();
+      const result = await member.signup(signupInput)
+      
+      setAuthMember(result)
+      localStorage.setItem("memberData", JSON.stringify(result))
+
+      setSignupOpen(false)
+    }catch(err){
+      setSignupOpen(false)
+      sweetErrorHandling(err);
+    }
   }
 
   const handleLoginRequest=async()=>{
@@ -90,22 +128,27 @@ export default function AuthenticationModal() {
                   id="outlined-basic"
                   label="username"
                   variant="outlined"
+                  onChange={handleUsername}
                 />
                 <TextField
                   sx={{ my: "17px" }}
                   id="outlined-basic"
                   label="phone number"
                   variant="outlined"
+                  onChange={handlePhone}
                 />
                 <TextField
                   id="outlined-basic"
                   label="password"
                   variant="outlined"
+                  onChange={handlePassword}
+                  onKeyDown={handlePasswordKeyDown}
                 />
                 <Fab
                   sx={{ marginTop: "30px", width: "120px" }}
                   variant="extended"
                   color="primary"
+                  onClick={handleSignupRequest}
                 >
                   <LoginIcon sx={{ mr: 1 }} />
                   Signup
@@ -163,6 +206,7 @@ export default function AuthenticationModal() {
                   variant="outlined"
                   type="password"
                   onChange={handlePassword}
+                  onKeyDown={handlePasswordKeyDown}
                 />
                 <Fab
                   sx={{ marginTop: "27px", width: "120px" }}
