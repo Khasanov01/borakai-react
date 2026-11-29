@@ -1,6 +1,6 @@
 import axios from "axios";
 import { serverApi } from "../../../lib/config";
-import { Member } from "../../../lib/types/member";
+import { LoginInput, Member } from "../../../lib/types/member";
 
 class MemberService {
     private readonly domain: string;
@@ -40,6 +40,23 @@ class MemberService {
         console.log("error, getRestaurant:", err)
         throw err
        }
+    }
+
+    public async login(input: LoginInput): Promise<Member>{
+        try{
+          const url : string=this.domain + "/member/login";
+
+          const response=await axios.post(url, input, {withCredentials: true})
+          console.log(response)
+
+          const { data, status } = response;
+          console.log("login:", status, data);
+
+          return data;
+        } catch(err){
+         console.log("error login", err)
+         throw err
+        }
     }
 }
 

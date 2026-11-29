@@ -2,6 +2,12 @@ import { Modal, Fade, Fab, Stack, TextField, Box } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import LoginIcon from "@mui/icons-material/Login";
 import { useGlobal } from "../../hooks/useGlobal";
+import { useState } from "react";
+import { T } from "../../../lib/types/common";
+import { DETAIL } from "../../../lib/config";
+import { LoginInput } from "../../../lib/types/member";
+import MemberService from "../../screens/services/MemberService";
+import { sweetErrorHandling } from "../../../lib/sweetAlert";
 
 const ModalImg = styled("img")({
   width: "62%",
@@ -14,6 +20,36 @@ const ModalImg = styled("img")({
 
 export default function AuthenticationModal() {
   const { loginOpen, signupOpen, setSignupOpen, setLoginOpen } = useGlobal();
+  const [memberNick, setMemberNick]=useState<string>("");
+  const [memberPassword, setMemberPassword]=useState<string>("");
+
+  /* HANDLERS */
+  const handleUsername=(e: T)=>{
+    setMemberNick(e.target.value);
+  }
+
+  const handlePassword=(e: T)=>{
+    setMemberPassword(e.target.value);
+  }
+
+  const handleLoginRequest=async()=>{
+    try{
+      const isFulfill=memberNick!=="" && memberPassword!=="";
+      if(!isFulfill) throw new Error(DETAIL.INVALID_REQUEST);
+
+      const loginInput: LoginInput={
+        member_nick: memberNick,
+        member_password: memberPassword,
+      };
+
+      const member= new MemberService();
+      const result= await member.login(loginInput);
+      setLoginOpen(false);
+    } catch(err){
+      setLoginOpen(false);
+      sweetErrorHandling(err);
+    }
+  }
 
   return (
     <div>
@@ -115,17 +151,20 @@ export default function AuthenticationModal() {
                   label="username"
                   variant="outlined"
                   sx={{ my: "10px" }}
+                  onChange={handleUsername}
                 />
                 <TextField
                   id="outlined-basic"
                   label="password"
                   variant="outlined"
                   type="password"
+                  onChange={handlePassword}
                 />
                 <Fab
                   sx={{ marginTop: "27px", width: "120px" }}
                   variant="extended"
                   color="primary"
+                  onClick={handleLoginRequest}
                 >
                   <LoginIcon sx={{ mr: 1 }} />
                   Login

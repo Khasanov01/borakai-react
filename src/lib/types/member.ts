@@ -14,3 +14,14 @@ export interface Member {
     created_at: Date;
     updated_at: Date;
 }
+
+export interface LoginInput {
+    member_nick: string;
+    member_password: string;
+}
+
+export interface SignupInput {
+    member_nick: string;
+    member_phone: string;
+    member_password: string;
+}
