@@ -21,3 +21,9 @@ export interface Order {
     created_at: Date;
     updated_at: Date;
 }
+
+export interface OrderInquiry{
+    page: number;
+    limit: number;
+    order_status: OrderStatus;
+}

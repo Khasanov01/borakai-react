@@ -1,4 +1,4 @@
-import { useState, SyntheticEvent } from "react";
+import { useState, SyntheticEvent, useEffect } from "react";
 import { Container, Stack, Box } from "@mui/material";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
@@ -8,9 +8,61 @@ import PausedOrders from "./PausedOrders";
 import ProcessOrders from "./ProcessOrders";
 import FinishedOrders from "./FinishedOrders";
 import "../../../css/order.css";
+import { Order, OrderInquiry } from "../../../lib/types/order";
+import { OrderStatus } from "../../../lib/enums/order.enum";
+import OrderService from "../services/OrderService";
+import { useGlobal } from "../../hooks/useGlobal";
+import { useHistory } from "react-router-dom";
+import { Dispatch } from "@reduxjs/toolkit";
+import { setFinishedOrders, setPausedOrders, setProcessOrders } from "./slice";
+import { useDispatch } from "react-redux";
+
+/* REDUX SLICE */
+const actionDispatch=(dispatch: Dispatch)=>({
+  setPausedOrders: (data: Order[])=> 
+    dispatch(setPausedOrders(data)),
+  setProcessOrders: (data: Order[])=> 
+    dispatch(setProcessOrders(data)),
+  setFinishedOrders: (data: Order[])=> 
+    dispatch(setFinishedOrders(data)),
+})
 
 export default function OrdersPage() {
+  const {authMember}=useGlobal()
+  const history=useHistory()
   const [value, setValue] = useState("1");
+
+  const{setPausedOrders, setProcessOrders, setFinishedOrders}=actionDispatch(useDispatch());
+
+  const orderInquiry: OrderInquiry={
+    page: 1,
+    limit: 5, 
+    order_status: OrderStatus.PAUSE
+  }
+
+  useEffect(()=>{
+    const order=new OrderService();
+    order
+     .getMyOrders(orderInquiry)
+     .then(data=>{
+      setPausedOrders(data)
+     })
+     .catch((err)=>console.log(err))
+
+    order
+     .getMyOrders({...orderInquiry, order_status: OrderStatus.PROCESS})
+     .then(data=>{
+      setProcessOrders(data)
+     })
+     .catch((err)=>console.log(err))
+
+    order
+     .getMyOrders({...orderInquiry, order_status: OrderStatus.FINISH})
+     .then(data=>{
+      setFinishedOrders(data)
+     })
+     .catch((err)=>console.log(err))
+  }, [])
 
   /** HANDLERS **/
 
@@ -19,6 +71,7 @@ export default function OrdersPage() {
     setValue(newValue);
   };
 
+  if(!authMember) history.push("/")
   return (
     <div className={"order-page"}>
       <Container className={"order-container"}>

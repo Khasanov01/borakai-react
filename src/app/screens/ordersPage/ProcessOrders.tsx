@@ -1,60 +1,84 @@
 import TabPanel from "@mui/lab/TabPanel";
 import { Box, Stack, Button } from "@mui/material";
+import { createSelector } from "@reduxjs/toolkit";
+import { RetrieveProcessOrders } from "./selector";
+import { useSelector } from "react-redux";
+import { Order, OrderItem } from "../../../lib/types/order";
+import { serverApi } from "../../../lib/config";
+import moment from "moment";
 
-const processOrders = [1, 2];
+/* REDUX SELECTOR */
+
+const processOrdersRetriever = createSelector(
+  RetrieveProcessOrders,
+  (processOrders) => ({ processOrders })
+);
 
 export default function ProcessOrders() {
+  const { processOrders } = useSelector(processOrdersRetriever);
   return (
     <TabPanel value={"2"}>
       <Stack>
         {processOrders?.length !== 0 ? (
-          processOrders?.map((order) => {
+          processOrders?.map((order: Order) => {
+            const { id, order_total, orderitems, order_delivery } = order;
             return (
-              <Box key={order} className={"order-main-box"}>
+              <Box key={id} className={"order-main-box"}>
                 <Box className={"order-box-scroll"}>
-                  <Box className={"orders-name-price"}>
-                    <img
-                      src={"/img/lavash.webp"}
-                      className={"order-dish-img"}
-                      alt=""
-                    />
-                    <p className={"title-dish"}>Lavash</p>
-                    <Box className={"price-box"}>
-                      <p>$12</p>
-                      <img src={"/icons/close.svg"} alt="" />
-                      <p>9</p>
-                      <img src={"/icons/pause.svg"} alt="" />
-                      <p style={{ marginLeft: "15px" }}>$108</p>
-                    </Box>
-                  </Box>
+                  {orderitems?.map((item: OrderItem) => {
+                    const { product, item_price, item_quantity } = item;
+                    const imagePath: string = `${serverApi}/${product?.product_images[0]}`;
+                    return (
+                      <Box key={item.id} className={"orders-name-price"}>
+                        <img
+                          src={imagePath}
+                          className={"order-dish-img"}
+                          alt=""
+                        />
+                        <p className={"title-dish"}>{product?.product_name}</p>
+                        <Box className={"price-box"}>
+                          <p>${item_price}</p>
+                          <img src={"/icons/close.svg"} alt="" />
+                          <p>{item_quantity}</p>
+                          <img src={"/icons/pause.svg"} alt="" />
+                          <p style={{ marginLeft: "15px" }}>
+                            ${item_quantity * item_price}
+                          </p>
+                        </Box>
+                      </Box>
+                    );
+                  })}
                 </Box>
 
                 <Box className={"total-price-box"}>
                   <Box className={"box-total"}>
                     <p>Product price</p>
-                    <p>$108</p>
+                    <p>${order_total - order_delivery}</p>
                     <img
                       src={"/icons/plus.svg"}
                       style={{ marginLeft: "20px" }}
                       alt=""
                     />
                     <p>delivery cost</p>
-                    <p>$0</p>
+                    <p>${order_delivery}</p>
                     <img
                       src={"/icons/pause.svg"}
                       style={{ marginLeft: "20px" }}
                       alt=""
                     />
                     <p>Total</p>
-                    <p>$108</p>
+                    <p>${order_total}</p>
                   </Box>
-                  <p className={"data-compl"}>25-12-23 14:53</p>
+                  <p className={"data-compl"}>
+                    {moment(order.created_at).format("YY-MM-DD HH:mm")}
+                  </p>
                   <Button
+                    value={id}
                     variant={"contained"}
                     color={"primary"}
                     className={"verify-btn"}
                   >
-                    VERIFY TO FULFIL
+                    VERIFY TO FULFILL
                   </Button>
                 </Box>
               </Box>
