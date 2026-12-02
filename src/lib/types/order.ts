@@ -2,6 +2,12 @@ import { OrderStatus } from "../enums/order.enum";
 import { Member } from "./member";
 import { Product } from "./product";
 
+export interface newOrderInput {
+    product_id: string;
+    item_price: number;
+    item_quantity: number;
+}
+
 export interface OrderItem {
     id: string;
     item_quantity: number;

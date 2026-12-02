@@ -9,13 +9,17 @@ import {
   ShoppingCart as ShoppingCartIcon,
 } from "@mui/icons-material";
 import { CartItem } from "../../../lib/types/common";
-import { serverApi } from "../../../lib/config";
+import { DETAIL, serverApi } from "../../../lib/config";
 import { useGlobal } from "../../hooks/useGlobal";
+import { sweetErrorHandling } from "../../../lib/sweetAlert";
+import OrderService from "../../screens/services/OrderService";
+import { useHistory } from "react-router-dom";
 
 export default function Basket() {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open: boolean = Boolean(anchorEl);
-  const { basket } = useGlobal()
+  const { basket, authMember, setOrderBuilder } = useGlobal()
+  const history=useHistory()
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = basket;
 
   const itemsPrice: number = cartItems.reduce(
@@ -33,6 +37,23 @@ export default function Basket() {
   const handleClose = () => {
     setAnchorEl(null);
   };
+
+  const proceedOrderHandler=async ()=>{
+    try{
+      handleClose()
+
+      if(!authMember) throw new Error(DETAIL.NOT_AUTHENTICATED)
+      const order=new OrderService()
+      await order.createOrder(cartItems)
+      
+      onDeleteAll();
+      setOrderBuilder(new Date())
+
+      history.push("/orders")
+    }catch(err){
+      sweetErrorHandling(err)
+    }
+  }
 
   return (
     <Box className={"hover-line"}>
@@ -132,7 +153,11 @@ export default function Basket() {
           {cartItems.length !== 0 ? (
             <Box className={"basket-order"}>
               <span className={"price"}>Total: ${totalPrice} ({itemsPrice} + {shippingCost})</span>
-              <Button startIcon={<ShoppingCartIcon />} variant={"contained"}>
+              <Button 
+               startIcon={<ShoppingCartIcon />} 
+               variant={"contained"}
+               onClick={proceedOrderHandler}
+               >
                 Order
               </Button>
             </Box>

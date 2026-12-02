@@ -28,7 +28,7 @@ const actionDispatch=(dispatch: Dispatch)=>({
 })
 
 export default function OrdersPage() {
-  const {authMember}=useGlobal()
+  const {authMember, orderBuilder}=useGlobal()
   const history=useHistory()
   const [value, setValue] = useState("1");
 
@@ -62,7 +62,7 @@ export default function OrdersPage() {
       setFinishedOrders(data)
      })
      .catch((err)=>console.log(err))
-  }, [])
+  }, [orderBuilder])
 
   /** HANDLERS **/
 

@@ -1,6 +1,7 @@
 import axios from "axios"
 import { serverApi } from "../../../lib/config"
-import { Order, OrderInquiry } from "../../../lib/types/order"
+import { newOrderInput, Order, OrderInquiry } from "../../../lib/types/order"
+import { CartItem } from "../../../lib/types/common"
 
 
 class OrderService {
@@ -8,6 +9,29 @@ class OrderService {
 
     constructor() {
        this.domain=serverApi
+    }
+
+    public async createOrder(input: CartItem[]): Promise<Order>{
+      try{
+         const url: string=this.domain+'/order/create'
+         const orderitems: newOrderInput[]=input.map((cartItem: CartItem)=>{
+           const {id, price, quantity}=cartItem
+           return {
+            product_id: id,
+            item_price: price,
+            item_quantity: quantity,
+           }
+         })
+
+         const response = await axios.post(url, orderitems, {withCredentials: true})
+         const {data, status}=response
+         console.log("createOrder:", data, status)
+
+         return data;
+      }catch(err){
+         console.log("error, createOrder", err)
+         throw err
+      }
     }
 
     public async getMyOrders(input: OrderInquiry): Promise<Order[]>{
