@@ -3,9 +3,14 @@ import { Box, Stack, Button } from "@mui/material";
 import { createSelector } from "@reduxjs/toolkit";
 import { RetrieveProcessOrders } from "./selector";
 import { useSelector } from "react-redux";
-import { Order, OrderItem } from "../../../lib/types/order";
-import { serverApi } from "../../../lib/config";
+import { Order, OrderItem, UpdateOrderInput } from "../../../lib/types/order";
+import { DETAIL, serverApi } from "../../../lib/config";
 import moment from "moment";
+import { useGlobal } from "../../hooks/useGlobal";
+import { T } from "../../../lib/types/common";
+import { OrderStatus } from "../../../lib/enums/order.enum";
+import OrderService from "../services/OrderService";
+import { sweetErrorHandling } from "../../../lib/sweetAlert";
 
 /* REDUX SELECTOR */
 
@@ -14,8 +19,41 @@ const processOrdersRetriever = createSelector(
   (processOrders) => ({ processOrders })
 );
 
-export default function ProcessOrders() {
+interface ProcessOrdersType {
+  setValue: (input: string) => void;
+
+}
+
+export default function ProcessOrders(props: ProcessOrdersType) {
+  const { setValue } = props;
+  const { authMember, setOrderBuilder } = useGlobal()
   const { processOrders } = useSelector(processOrdersRetriever);
+
+  /* HANDLERS */
+
+  const finishOrderHandler = async (e: T) => {
+    try {
+      if (!authMember) throw new Error(DETAIL.NOT_AUTHENTICATED)
+
+      const order_id = e.target.value
+      const input: UpdateOrderInput = {
+        order_id: order_id,
+        order_status: OrderStatus.FINISH,
+
+      }
+      const confirmation = window.confirm("Have you recieved your order?")
+      if (confirmation) {
+        const order = new OrderService()
+        await order.updateOrder(input);
+        setValue("3")
+        setOrderBuilder(new Date())
+      }
+    } catch (err) {
+      console.log(err)
+      sweetErrorHandling(err)
+    }
+  }
+
   return (
     <TabPanel value={"2"}>
       <Stack>
@@ -77,6 +115,7 @@ export default function ProcessOrders() {
                     variant={"contained"}
                     color={"primary"}
                     className={"verify-btn"}
+                    onClick={finishOrderHandler}
                   >
                     VERIFY TO FULFILL
                   </Button>

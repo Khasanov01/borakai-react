@@ -28,6 +28,11 @@ export interface Order {
     updated_at: Date;
 }
 
+export interface UpdateOrderInput {
+    order_id: string;
+    order_status: OrderStatus;
+}
+
 export interface OrderInquiry{
     page: number;
     limit: number;

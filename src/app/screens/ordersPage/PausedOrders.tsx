@@ -3,31 +3,90 @@ import { Box, Stack, Button } from "@mui/material";
 import { createSelector } from "@reduxjs/toolkit";
 import { RetrievePausedOrders } from "./selector";
 import { useSelector } from "react-redux";
-import { Order, OrderItem } from "../../../lib/types/order";
-import { serverApi } from "../../../lib/config";
+import { Order, OrderItem, UpdateOrderInput } from "../../../lib/types/order";
+import { DETAIL, serverApi } from "../../../lib/config";
+import { T } from "../../../lib/types/common";
+import { sweetErrorHandling } from "../../../lib/sweetAlert";
+import { useGlobal } from "../../hooks/useGlobal";
+import { OrderStatus } from "../../../lib/enums/order.enum";
+import OrderService from "../services/OrderService";
 
 /* REDUX SELECTOR */
 
-const pausedOrdersRetriever=createSelector(
-    RetrievePausedOrders,
-    (pausedOrders)=>({ pausedOrders })
+const pausedOrdersRetriever = createSelector(
+  RetrievePausedOrders,
+  (pausedOrders) => ({ pausedOrders })
 )
 
+interface PausedOrdersType{
+  setValue: (input: string)=> void;
 
-export default function PausedOrders() {
-  const { pausedOrders }=useSelector(pausedOrdersRetriever);
+}
+
+export default function PausedOrders(props: PausedOrdersType) {
+  const {setValue}=props
+  const { pausedOrders } = useSelector(pausedOrdersRetriever);
+  const {authMember, setOrderBuilder}=useGlobal()
+  /*  HANDLERS */
+
+  const deleteOrderHandler = async (e: T) => {
+    try {
+      if(!authMember) throw new Error(DETAIL.NOT_AUTHENTICATED)
+      
+      const order_id=e.target.value
+      const input: UpdateOrderInput={
+        order_id: order_id,
+        order_status: OrderStatus.DELETE,
+
+      }
+      const confirmation= window.confirm("Do you want to delete the order?")
+      if(confirmation){
+        const order= new OrderService()
+        await order.updateOrder(input);
+        setOrderBuilder(new Date())
+      }
+    } catch (err) {
+      console.log(err)
+      sweetErrorHandling(err)
+    }
+  }
+
+  const processOrderHandler = async (e: T) => {
+    try {
+      if(!authMember) throw new Error(DETAIL.NOT_AUTHENTICATED)
+      /* PAYMENT PROCESS */
+      
+      const order_id=e.target.value
+      const input: UpdateOrderInput={
+        order_id: order_id,
+        order_status: OrderStatus.PROCESS,
+
+      }
+      const confirmation= window.confirm("Do you want to proceed with payment?")
+      if(confirmation){
+        const order= new OrderService()
+        await order.updateOrder(input);
+        setValue("2")
+        setOrderBuilder(new Date())
+      }
+    } catch (err) {
+      console.log(err)
+      sweetErrorHandling(err)
+    }
+  }
+
   return (
     <TabPanel value={"1"}>
       <Stack>
         {pausedOrders?.length !== 0 ? (
           pausedOrders?.map((order: Order) => {
-            const {id, order_total, orderitems, order_delivery}=order
+            const { id, order_total, orderitems, order_delivery } = order
             return (
               <Box key={id} className={"order-main-box"}>
                 <Box className={"order-box-scroll"}>
                   {orderitems?.map((item: OrderItem) => {
-                    const {product, item_price, item_quantity}= item
-                    const imagePath: string=`${serverApi}/${product?.product_images[0]}`
+                    const { product, item_price, item_quantity } = item
+                    const imagePath: string = `${serverApi}/${product?.product_images[0]}`
 
                     return (
                       <Box key={item.id} className={"orders-name-price"}>
@@ -73,6 +132,7 @@ export default function PausedOrders() {
                     variant={"contained"}
                     color={"primary"}
                     className={"cancel-btn"}
+                    onClick={deleteOrderHandler}
                   >
                     CANCEL
                   </Button>
@@ -81,6 +141,7 @@ export default function PausedOrders() {
                     variant={"contained"}
                     color={"secondary"}
                     className={"pay-btn"}
+                    onClick={processOrderHandler}
                   >
                     PAYMENT
                   </Button>
