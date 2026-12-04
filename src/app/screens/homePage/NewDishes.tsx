@@ -12,6 +12,7 @@ import { useSelector } from "react-redux";
 import { serverApi } from "../../../lib/config";
 import { Product } from "../../../lib/types/product";
 import { ProductCollection, ProductVolume } from "../../../lib/enums/product.enum";
+import { useHistory } from "react-router-dom";
 
 /* REDUX SELECTOR */
 
@@ -21,7 +22,15 @@ const newDishesRetriever=createSelector(
 )
 
 export default function NewDishes() {
+  const history=useHistory()
   const { newDishes }=useSelector(newDishesRetriever);
+  
+  /* HANDLERS */
+
+  const chooseDishHandler=(id: string)=>{
+    history.push(`/products/${id}`)
+  }
+  
   return (
     <div className={"new-products-frame"}>
       <Container>
@@ -41,6 +50,7 @@ export default function NewDishes() {
                       key={product.id}
                       variant="outlined"
                       className={"card"}
+                      onClick={()=>chooseDishHandler(product.id)}
                     >
                       <CardOverflow>
                         <div className="product-sale">{sizeVolume}</div>

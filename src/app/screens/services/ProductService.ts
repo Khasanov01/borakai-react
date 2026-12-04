@@ -16,7 +16,7 @@ class ProductService{
             const {page, limit, order, product_collection, search}=input
             let url: string=`${this.domain}/product/all?page=${page}&limit=${limit}&order=${order}`
             if(product_collection) url+=`&product_collection=${product_collection}`
-            if(search) url+=`&search${search}`
+            if(search) url+=`&search=${search}`
             const response= await axios.get(url);
             console.log("axiosResponse:", response)
 

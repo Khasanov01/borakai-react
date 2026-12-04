@@ -47,6 +47,7 @@ class OrderService {
          return data;
       } catch (err) {
          console.log("getMyOrders", err)
+         throw err
       }
    }
 

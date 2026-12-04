@@ -1,6 +1,6 @@
 import { Modal, Fade, Fab, Stack, TextField, Box } from "@mui/material";
 import { styled } from "@mui/material/styles";
-import LoginIcon from "@mui/icons-material/Login";
+import { Login as LoginIcon } from "@mui/icons-material";
 import { useGlobal } from "../../hooks/useGlobal";
 import { useState } from "react";
 import { T } from "../../../lib/types/common";

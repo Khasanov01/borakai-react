@@ -14,7 +14,7 @@ const ContextProvider: React.FC<{children: ReactNode}>=({children})=>{
     const [anchor, setAnchor]=useState<HTMLElement | null>(null);
    
     const cookies= new Cookies()
-    if(!cookies.get("acessJWT")) localStorage.removeItem("memberData")
+    if(!cookies.get("accessJWT")) localStorage.removeItem("memberData")
     const [authMember, setAuthMember]=useState<Member | null>(
       localStorage.getItem("memberData") 
       ? JSON.parse(localStorage.getItem("memberData") as string)

@@ -11,6 +11,7 @@ import { createSelector } from "@reduxjs/toolkit";
 import { useSelector } from "react-redux";
 import { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
+import { useHistory } from "react-router-dom";
 
 /* REDUX SELECTOR */
 
@@ -20,7 +21,14 @@ const popularDishesRetriever=createSelector(
 )
 
 export default function PopularDishes() {
+  const history=useHistory()
   const { popularDishes }=useSelector(popularDishesRetriever);
+
+  /* HANDLERS */
+
+  const chooseDishHandler=(id: string)=>{
+    history.push(`/products/${id}`)
+  }
 
   return (
     <div className="popular-dishes-frame">
@@ -33,7 +41,10 @@ export default function PopularDishes() {
                 const imagePath: string=`${serverApi}/${product.product_images[0]}`;
                 
                 return (
-                  <Card key={product.id} className={"card"}>
+                  <Card 
+                    key={product.id} 
+                    className={"card"} onClick={()=>chooseDishHandler(product.id)}
+                  >
                     <CardCover>
                       <img src={imagePath} alt="" />
                     </CardCover>
