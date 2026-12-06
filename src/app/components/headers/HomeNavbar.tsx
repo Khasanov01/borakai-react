@@ -3,6 +3,7 @@ import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
 import { useGlobal } from "../../hooks/useGlobal";
 import { Logout } from "@mui/icons-material";
+import { serverApi } from "../../../lib/config";
 
 interface HomeNavbarType{
   handleLogoutRequest: ()=> void;
@@ -62,7 +63,11 @@ export default function HomeNavbar(props: HomeNavbarType) {
                 </Button>
               </Box>
             ) : (
-              <img className={"user-avatar"} src={"/icons/default-user.svg"} 
+              <img className={"user-avatar"} src={
+                authMember?.member_image 
+                  ? `${serverApi}/${authMember.member_image}` 
+                  : "/icons/default-user.svg"
+                } 
                 onClick={(e)=> setAnchor(e.currentTarget)}
               />
             )}

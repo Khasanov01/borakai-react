@@ -9,6 +9,8 @@ import { Settings } from "./Settings";
 import "../../../css/user.css";
 import { useHistory } from "react-router-dom";
 import { useGlobal } from "../../hooks/useGlobal";
+import { serverApi } from "../../../lib/config";
+import { MemberType } from "../../../lib/enums/member.enum";
 
 export default function UserPage() {
   const {authMember}=useGlobal()
@@ -37,12 +39,15 @@ export default function UserPage() {
               >
                 <div className={"order-user-img"}>
                   <img
-                    src={"/icons/default-user.svg"}
+                    src={authMember?.member_image 
+                          ? `${serverApi}/${authMember.member_image}` 
+                          : "/icons/default-user.svg"}
                     className={"order-user-avatar"}
                     alt=""
                   />
                   <div className={"order-user-icon-box"}>
-                    <img src={"/icons/user-badge.svg"} alt="" />
+                    <img src={authMember?.member_type === MemberType.RESTAURANT ? "/icons/restaurant.svg" : "/icons/user-badge.svg"} 
+                      alt="" />
                   </div>
                 </div>
                 <span className={"order-user-name"}>{authMember?.member_nick}</span>

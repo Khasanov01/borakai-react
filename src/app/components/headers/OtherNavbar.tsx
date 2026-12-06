@@ -3,6 +3,7 @@ import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
 import { useGlobal } from "../../hooks/useGlobal";
 import { Logout } from "@mui/icons-material";
+import { serverApi } from "../../../lib/config";
 
 interface OtherNavbarType{
   handleLogoutRequest: ()=> void;
@@ -79,7 +80,11 @@ export default function OtherNavbar(props: OtherNavbarType) {
             ) : (
               <img
                 className="user-avatar"
-                src={"/icons/default-user.svg"}
+                src={
+                  authMember?.member_image 
+                    ? `${serverApi}/${authMember.member_image}` 
+                    : "/icons/default-user.svg"
+                  }
                 aria-haspopup={"true"}
                 onClick={(e)=> setAnchor(e.currentTarget)}
               />

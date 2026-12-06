@@ -6,11 +6,18 @@ import { useState } from "react";
 import { MemberUpdateInput } from "../../../lib/types/member";
 import { T } from "../../../lib/types/common";
 import { sweetErrorHandling, sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
-import { DETAIL } from "../../../lib/config";
+import { DETAIL, serverApi } from "../../../lib/config";
 import MemberService from "../services/MemberService";
 
 export function Settings() {
   const {authMember, setAuthMember}=useGlobal()
+  
+  const [imagePath, setImagePath]=useState<string>(
+    authMember?.member_image 
+      ? `${serverApi}/${authMember.member_image}` 
+      : "/icons/default-user.svg"
+  )
+  
   const [memberUpdate,  setMemberUpdate]=useState<MemberUpdateInput>({
     member_nick: authMember?.member_nick as string,
     member_phone: authMember?.member_phone as string,
@@ -40,7 +47,20 @@ export function Settings() {
     setMemberUpdate({...memberUpdate})
   }
 
-  //image preview handler
+  const imagePreviewHandler=(e: T)=>{
+    const file: File=e.target.files[0]
+    const fileType=file.type;
+    const validateImageTypes=["image/jpg", "image/jpeg", "image/png"]
+
+    if(!validateImageTypes.includes(fileType)) {
+      const mimeTypeError=new Error(DETAIL.UNALLOWED_MIME_TYPES)
+      sweetErrorHandling(mimeTypeError)
+    } else if(file){
+      memberUpdate.image=file;
+      setMemberUpdate({...memberUpdate})
+      setImagePath(URL.createObjectURL(file))
+    }
+  }
 
   const submitButtonHandler=async()=>{
     try{
@@ -70,12 +90,12 @@ export function Settings() {
   return (
     <Box className={"settings"}>
       <Box className={"member-media-frame"}>
-        <img src={"/icons/default-user.svg"} className={"mb-image"} alt="" />
+        <img src={imagePath} className={"mb-image"} alt="" />
         <div className={"media-change-box"}>
           <span>Upload image</span>
           <p>JPG, JPEG, PNG formats only!</p>
           <div className={"up-del-box"}>
-            <Button component="label">
+            <Button component="label" onChange={imagePreviewHandler}>
               <CloudDownloadIcon />
               <input type="file" hidden />
             </Button>
