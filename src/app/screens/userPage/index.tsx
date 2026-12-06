@@ -7,8 +7,14 @@ import {
 } from "@mui/icons-material";
 import { Settings } from "./Settings";
 import "../../../css/user.css";
+import { useHistory } from "react-router-dom";
+import { useGlobal } from "../../hooks/useGlobal";
 
 export default function UserPage() {
+  const {authMember}=useGlobal()
+  const history=useHistory()
+
+  if(!authMember) history.push("/")
   return (
     <div className={"user-page"}>
       <Container>
@@ -39,9 +45,9 @@ export default function UserPage() {
                     <img src={"/icons/user-badge.svg"} alt="" />
                   </div>
                 </div>
-                <span className={"order-user-name"}>Martin</span>
-                <span className={"order-user-prof"}>User</span>
-                <span className={"order-user-prof"}>South Korea, Busan</span>
+                <span className={"order-user-name"}>{authMember?.member_nick}</span>
+                <span className={"order-user-prof"}>{authMember?.member_type}</span>
+                <span className={"order-user-prof"}>{authMember?.member_address ?? "no address"}</span>
               </Box>
               <Box className={"user-media-box"}>
                 <FacebookIcon />
@@ -49,7 +55,7 @@ export default function UserPage() {
                 <TelegramIcon />
                 <YouTubeIcon />
               </Box>
-              <p className={"user-desc"}>no description</p>
+              <p className={"user-desc"}>{authMember?.member_desc ?? "no description"}</p>
             </Box>
           </Stack>
         </Stack>

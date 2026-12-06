@@ -25,3 +25,11 @@ export interface SignupInput {
     member_phone: string;
     member_password: string;
 }
+
+export interface MemberUpdateInput {
+    member_nick: string;
+    member_phone: string;
+    member_address: string;
+    member_desc: string;
+    image?: File | undefined;
+}

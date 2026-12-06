@@ -1,8 +1,72 @@
 import { Box } from "@mui/material";
 import { CloudDownload as CloudDownloadIcon } from "@mui/icons-material";
 import Button from "@mui/material/Button";
+import { useGlobal } from "../../hooks/useGlobal";
+import { useState } from "react";
+import { MemberUpdateInput } from "../../../lib/types/member";
+import { T } from "../../../lib/types/common";
+import { sweetErrorHandling, sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
+import { DETAIL } from "../../../lib/config";
+import MemberService from "../services/MemberService";
 
 export function Settings() {
+  const {authMember, setAuthMember}=useGlobal()
+  const [memberUpdate,  setMemberUpdate]=useState<MemberUpdateInput>({
+    member_nick: authMember?.member_nick as string,
+    member_phone: authMember?.member_phone as string,
+    member_address: authMember?.member_address ?? "",
+    member_desc: authMember?.member_desc ?? "",
+    image: undefined,
+  })
+
+  /* HANDLERS */
+  const memberNickHandler=(e: T)=>{
+    memberUpdate.member_nick=e.target.value;
+    setMemberUpdate({...memberUpdate})
+  }
+
+  const memberPhoneHandler=(e: T)=>{
+    memberUpdate.member_phone=e.target.value;
+    setMemberUpdate({...memberUpdate})
+  }
+
+  const memberAddressHandler=(e: T)=>{
+    memberUpdate.member_address=e.target.value;
+    setMemberUpdate({...memberUpdate})
+  }
+
+  const memberDescriptionHandler=(e: T)=>{
+    memberUpdate.member_desc=e.target.value;
+    setMemberUpdate({...memberUpdate})
+  }
+
+  //image preview handler
+
+  const submitButtonHandler=async()=>{
+    try{
+      if(!authMember) throw new Error(DETAIL.NOT_AUTHENTICATED)
+      if(
+        memberUpdate.member_nick==="" ||
+        memberUpdate.member_phone==="" ||
+        memberUpdate.member_address==="" ||
+        memberUpdate.member_desc===""
+      ){
+        throw new Error(DETAIL.INVALID_REQUEST)
+      }
+
+      const member=new MemberService()
+      const result=await member.updateMember(memberUpdate);
+    
+      setAuthMember(result);
+      localStorage.setItem("memberData", JSON.stringify(result))
+    
+      await sweetTopSmallSuccessAlert("Modified Successfully!",  700)
+    }catch(err){
+      console.log("submitButtonHandler", err)
+      sweetErrorHandling(err)
+    }
+  }
+  
   return (
     <Box className={"settings"}>
       <Box className={"member-media-frame"}>
@@ -24,9 +88,10 @@ export function Settings() {
           <input
             className={"spec-input mb-nick"}
             type="text"
-            placeholder={"member nick"}
-            value={"Martin"}
+            placeholder={authMember?.member_nick}
+            value={memberUpdate.member_nick}
             name="member_nick"
+            onChange={memberNickHandler}
           />
         </div>
       </Box>
@@ -36,9 +101,10 @@ export function Settings() {
           <input
             className={"spec-input mb-phone"}
             type="text"
-            placeholder={"no phone"}
-            value={"+82(10) 2469 4424"}
+            placeholder={authMember?.member_phone}
+            value={memberUpdate.member_phone}
             name="member_phone"
+            onChange={memberPhoneHandler}
           />
         </div>
         <div className={"short-input"}>
@@ -46,9 +112,10 @@ export function Settings() {
           <input
             className={"spec-input  mb-address"}
             type="text"
-            placeholder={"no address"}
-            value={"South Korea, Busan"}
+            placeholder={authMember?.member_address ?? "no address"}
+            value={memberUpdate.member_address}
             name="member_address"
+            onChange={memberAddressHandler}
           />
         </div>
       </Box>
@@ -57,14 +124,19 @@ export function Settings() {
           <label className={"spec-label"}>Description</label>
           <textarea
             className={"spec-textarea mb-description"}
-            placeholder={"no description"}
-            value={"no description"}
+            placeholder={authMember?.member_desc ?? "no description"}
+            value={memberUpdate.member_desc}
             name="member_desc"
+            onChange={memberDescriptionHandler}
           />
         </div>
       </Box>
       <Box className={"save-box"}>
-        <Button variant={"contained"}>Save</Button>
+        <Button variant={"contained"} 
+          onClick={submitButtonHandler}
+        >
+          Save
+        </Button>
       </Box>
     </Box>
   );
