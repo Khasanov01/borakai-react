@@ -1,46 +1,43 @@
-# React + TypeScript + Vite
+# Borakai — React & TypeScript Storefront
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Customer-facing storefront for **Borakai**, a full-stack restaurant ordering web application.
 
-Currently, two official plugins are available:
+- **Live App:** https://borakai-react.vercel.app
+- **Backend API Repository:** https://github.com/Khasanov01/borakai
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> *Note: The backend is hosted on Render's free tier, so the first API load after inactivity may take ~45 seconds to wake up.*
 
-## React Compiler
+## Features
+- **Menu & Search:** Browse dishes by category, sort by popularity/price/date, search items, and inspect dish details.
+- **Shopping Cart:** Persistent cart with add, remove, quantity controls, and checkout flow.
+- **Authentication:** Signup, login, logout, and profile updates synced with `HttpOnly` JWT cookies.
+- **Order Tracking:** View active, paused, and completed orders tied to the signed-in account.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
+- **Framework:** React 18, TypeScript, Vite
+- **State Management:** Redux Toolkit (`createSlice`, `reselect`), React Context API
+- **UI & Networking:** Material UI (MUI), Axios, React Router
+- **Deployment:** Vercel (with SPA rewrites via `vercel.json`)
 
-## Expanding the Oxlint configuration
+## Local Setup
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+2. **Configure environment variables**
+   Copy `.env.example` to `.env` and point `VITE_APP_API_URL` to your running Borakai backend:
+   ```bash
+   cp .env.example .env
+   ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+3. **Run the development server**
+   ```bash
+   npm run dev
+   ```
 
-
-```
-CASE STANDARDS:
-
-- FRONTEND (JavaScript, css)
-Enum & Class & Component: PASCAL
-Function & Method & Variable: CAMEL
-css: KEBAB
-
-- BACKEND (PYTHON)
-Enum & Class: PASCAL
-Function & Method & Variable: SNAKE
-```
+4. **Type-check and build for production**
+   ```bash
+   npm run build
+   ```
